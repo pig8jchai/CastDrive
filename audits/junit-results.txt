@@ -1,0 +1,7 @@
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=7897 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=7897
+JUnit version 4.13.2
+.............
+Time: 59.765
+
+OK (13 tests)
+

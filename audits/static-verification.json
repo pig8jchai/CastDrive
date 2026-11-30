@@ -1,0 +1,24 @@
+{
+  "resourceCount": 254,
+  "matchingLanguages": true,
+  "formatPlaceholdersMatch": true,
+  "presentationOnlyKotlinFiles": [
+    "app/src/main/java/com/example/MainActivity.kt",
+    "app/src/main/java/com/example/car/AutoMirrorCarInfoScreen.kt",
+    "app/src/main/java/com/example/car/MirrorCarScreen.kt",
+    "app/src/main/java/com/example/service/AutoMirrorMediaBrowserService.kt",
+    "app/src/main/java/com/example/service/ScreenMirrorService.kt",
+    "app/src/main/java/com/example/stream/StreamClient.kt",
+    "app/src/main/java/com/example/stream/StreamServer.kt",
+    "app/src/main/java/com/example/ui/components/CommonComponents.kt",
+    "app/src/main/java/com/example/ui/screens/PcDisplayScreen.kt",
+    "app/src/main/java/com/example/ui/screens/ReceiverScreen.kt",
+    "app/src/main/java/com/example/ui/screens/SenderScreen.kt",
+    "app/src/main/java/com/example/ui/screens/SetupGuideScreen.kt",
+    "app/src/main/java/com/example/ui/screens/WebGuideScreen.kt",
+    "app/src/main/java/com/example/util/AndroidAutoHelper.kt",
+    "app/src/main/java/com/example/viewmodel/MirrorViewModel.kt"
+  ],
+  "coreFilesUnchanged": true,
+  "permissionsUnchanged": true
+}

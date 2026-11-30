@@ -1,0 +1,14 @@
+package: com.aistudio.automirror.cxkmv
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='android.permission.CHANGE_WIFI_MULTICAST_STATE'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='androidx.car.app.ACCESS_SURFACE'
+uses-permission: name='androidx.car.app.NAVIGATION_TEMPLATES'
+permission: com.aistudio.automirror.cxkmv.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.aistudio.automirror.cxkmv.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'

@@ -1,0 +1,22 @@
+{
+  "apk": "dist\\CastDrive-2.0.0-CN.1.apk",
+  "sha256": "aa1133f9e7aba0519444d54d373ee08af29bb7543de1b8b71d30e124f4c38060",
+  "minSdk": 24,
+  "targetSdk": 36,
+  "version": "2.0.0-CN.1",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "permissionsIdenticalToOfficialApk": true,
+  "nativeLibrariesIdenticalToOfficialApk": true,
+  "nativeLibraries": [
+    "lib/arm64-v8a/libandroidx.graphics.path.so",
+    "lib/armeabi-v7a/libandroidx.graphics.path.so",
+    "lib/x86/libandroidx.graphics.path.so",
+    "lib/x86_64/libandroidx.graphics.path.so"
+  ],
+  "officialApkSha256": "d9b1cf9990dc43575681f79ca80c871c9371f476a20047cb47621db4001bf6bd"
+}

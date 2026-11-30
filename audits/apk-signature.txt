@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=CastDrive Chinese Local Build
+Signer #1 certificate SHA-256 digest: d798c3f337a396a51926c880b9fe21687b6f8e848bef97b64de45916b4c0718e
+Signer #1 certificate SHA-1 digest: 3a2061a55855755e8d34f5ec1ac1f3e6d41ca859
+Signer #1 certificate MD5 digest: 498e0bf031edd3c709b1b876830ad338
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 77c4d23bebdc0e5312300aee7ee92f26eede75a252bc148cdbf600756a576b25
+Signer #1 public key SHA-1 digest: 1791a372988f3479a537802eaad73738339e3885
+Signer #1 public key MD5 digest: 9688c9190a909d09a5c3c66c36f28c00

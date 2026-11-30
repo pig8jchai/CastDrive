@@ -1,0 +1,281 @@
+0 | com\example\car\AutoMirrorCarInfoScreen.kt | 38 | http://${it.ipAddress}:8080/stream
+1 | com\example\car\MirrorCarScreen.kt | 43 | MirrorCarScreen
+2 | com\example\car\MirrorCarScreen.kt | 317 | back
+3 | com\example\car\MirrorCarScreen.kt | 324 | home
+4 | com\example\model\MirrorModels.kt | 48 | 0x0
+5 | com\example\model\MirrorModels.kt | 57 | sender
+6 | com\example\network\NetworkManager.kt | 32 | AutoMirrorNetwork
+7 | com\example\network\NetworkManager.kt | 91 | rndis
+8 | com\example\network\NetworkManager.kt | 91 | usb
+9 | com\example\network\NetworkManager.kt | 92 | ncm
+10 | com\example\network\NetworkManager.kt | 92 | geth
+11 | com\example\network\NetworkManager.kt | 93 | usbnet
+12 | com\example\network\NetworkManager.kt | 93 | sec_rndis
+13 | com\example\network\NetworkManager.kt | 96 | ap
+14 | com\example\network\NetworkManager.kt | 96 | softap
+15 | com\example\network\NetworkManager.kt | 97 | swlan
+16 | com\example\network\NetworkManager.kt | 97 | tether
+17 | com\example\network\NetworkManager.kt | 100 | wlan
+18 | com\example\network\NetworkManager.kt | 100 | eth
+19 | com\example\network\NetworkManager.kt | 101 | en
+20 | com\example\network\NetworkManager.kt | 101 | wifi
+21 | com\example\network\NetworkManager.kt | 103 | rmnet
+22 | com\example\network\NetworkManager.kt | 103 | ccmni
+23 | com\example\network\NetworkManager.kt | 104 | pdp
+24 | com\example\network\NetworkManager.kt | 104 | dummy
+25 | com\example\network\NetworkManager.kt | 105 | tun
+26 | com\example\network\NetworkManager.kt | 105 | sit
+27 | com\example\network\NetworkManager.kt | 169 | type
+28 | com\example\network\NetworkManager.kt | 169 | castdrive_beacon
+29 | com\example\network\NetworkManager.kt | 170 | legacyType
+30 | com\example\network\NetworkManager.kt | 170 | automirror_beacon
+31 | com\example\network\NetworkManager.kt | 171 | role
+32 | com\example\network\NetworkManager.kt | 171 | sender
+33 | com\example\network\NetworkManager.kt | 172 | name
+34 | com\example\network\NetworkManager.kt | 173 | ip
+35 | com\example\network\NetworkManager.kt | 174 | tcpPort
+36 | com\example\network\NetworkManager.kt | 175 | webPort
+37 | com\example\network\NetworkManager.kt | 176 | timestamp
+38 | com\example\network\NetworkManager.kt | 195 | ${parts[0]}.${parts[1]}.${parts[2]}.255
+39 | com\example\network\NetworkManager.kt | 226 | AutoMirrorLock
+40 | com\example\network\NetworkManager.kt | 264 | type
+41 | com\example\network\NetworkManager.kt | 265 | legacyType
+42 | com\example\network\NetworkManager.kt | 266 | castdrive_beacon
+43 | com\example\network\NetworkManager.kt | 266 | automirror_beacon
+44 | com\example\network\NetworkManager.kt | 266 | automirror_beacon
+45 | com\example\network\NetworkManager.kt | 267 | role
+46 | com\example\network\NetworkManager.kt | 267 | sender
+47 | com\example\network\NetworkManager.kt | 269 | sender
+48 | com\example\network\NetworkManager.kt | 269 | pc_display_server
+49 | com\example\network\NetworkManager.kt | 269 | receiver
+50 | com\example\network\NetworkManager.kt | 270 | pc_display_server
+51 | com\example\network\NetworkManager.kt | 270 | CastDrive PC
+52 | com\example\network\NetworkManager.kt | 270 | Phone
+53 | com\example\network\NetworkManager.kt | 271 | name
+54 | com\example\network\NetworkManager.kt | 273 | ip
+55 | com\example\network\NetworkManager.kt | 277 | tcpPort
+56 | com\example\network\NetworkManager.kt | 277 | port
+57 | com\example\network\NetworkManager.kt | 278 | webPort
+58 | com\example\service\AutoMirrorAccessibilityService.kt | 12 | AutoMirrorA11y
+59 | com\example\service\AutoMirrorMediaBrowserService.kt | 20 | automirror_root
+60 | com\example\service\AutoMirrorMediaBrowserService.kt | 21 | automirror_live_stream
+61 | com\example\service\AutoMirrorMediaBrowserService.kt | 27 | AutoMirrorMediaSession
+62 | com\example\service\ScreenMirrorService.kt | 61 | AutoMirrorService
+63 | com\example\service\ScreenMirrorService.kt | 62 | automirror_service_channel
+64 | com\example\service\ScreenMirrorService.kt | 65 | com.example.service.ACTION_START
+65 | com\example\service\ScreenMirrorService.kt | 66 | com.example.service.ACTION_STOP
+66 | com\example\service\ScreenMirrorService.kt | 67 | extra_result_code
+67 | com\example\service\ScreenMirrorService.kt | 68 | extra_result_data
+68 | com\example\service\ScreenMirrorService.kt | 69 | extra_quality_preset
+69 | com\example\service\ScreenMirrorService.kt | 121 | AutoMirrorCapture
+70 | com\example\service\ScreenMirrorService.kt | 144 | DEPRECATION
+71 | com\example\service\ScreenMirrorService.kt | 201 | DEPRECATION
+72 | com\example\service\ScreenMirrorService.kt | 243 | AutoMirrorCast
+73 | com\example\service\ScreenMirrorService.kt | 342 | AutoMirrorAudioCapture
+74 | com\example\service\ScreenMirrorService.kt | 369 | DEPRECATION
+75 | com\example\service\ScreenMirrorService.kt | 452 | AutoMirrorCast
+76 | com\example\service\ScreenMirrorService.kt | 464 | AutoMirrorCast
+77 | com\example\stream\StreamClient.kt | 34 | AutoMirrorClient
+78 | com\example\stream\StreamClient.kt | 157 | ${bmp.width}x${bmp.height}
+79 | com\example\stream\StreamClient.kt | 157 | 0x0
+80 | com\example\stream\StreamClient.kt | 187 | GET /audio HTTP/1.1\r\nHost: $ip:$httpPort\r\nConnection: close\r\n\r\n
+81 | com\example\stream\StreamClient.kt | 277 | TOUCH $action $clampedX $clampedY\n
+82 | com\example\stream\StreamClient.kt | 288 | SCROLL $deltaY\n
+83 | com\example\stream\StreamClient.kt | 299 | KEY $key\n
+84 | com\example\stream\StreamServer.kt | 34 | AutoMirrorServer
+85 | com\example\stream\StreamServer.kt | 71 | 1280x720
+86 | com\example\stream\StreamServer.kt | 133 | TOUCH
+87 | com\example\stream\StreamServer.kt | 138 | KEY
+88 | com\example\stream\StreamServer.kt | 251 | /stream
+89 | com\example\stream\StreamServer.kt | 256 | HTTP/1.1 200 OK\r\n
+90 | com\example\stream\StreamServer.kt | 257 | Content-Type: multipart/x-mixed-replace; boundary=automirror_frame\r\n
+91 | com\example\stream\StreamServer.kt | 258 | Access-Control-Allow-Origin: *\r\n
+92 | com\example\stream\StreamServer.kt | 259 | Cache-Control: no-cache, no-store, must-revalidate, max-age=0\r\n
+93 | com\example\stream\StreamServer.kt | 260 | Pragma: no-cache\r\n
+94 | com\example\stream\StreamServer.kt | 261 | Expires: 0\r\n
+95 | com\example\stream\StreamServer.kt | 262 | Connection: close\r\n\r\n
+96 | com\example\stream\StreamServer.kt | 268 | --automirror_frame\r\n
+97 | com\example\stream\StreamServer.kt | 269 | Content-Type: image/jpeg\r\n
+98 | com\example\stream\StreamServer.kt | 270 | Content-Length: ${initialFrame.size}\r\n\r\n
+99 | com\example\stream\StreamServer.kt | 273 | \r\n
+100 | com\example\stream\StreamServer.kt | 281 | /audio
+101 | com\example\stream\StreamServer.kt | 281 | /audio.wav
+102 | com\example\stream\StreamServer.kt | 286 | HTTP/1.1 200 OK\r\n
+103 | com\example\stream\StreamServer.kt | 287 | Content-Type: audio/wav\r\n
+104 | com\example\stream\StreamServer.kt | 288 | Access-Control-Allow-Origin: *\r\n
+105 | com\example\stream\StreamServer.kt | 289 | Cache-Control: no-cache, no-store, must-revalidate\r\n
+106 | com\example\stream\StreamServer.kt | 290 | Pragma: no-cache\r\n
+107 | com\example\stream\StreamServer.kt | 291 | Expires: 0\r\n
+108 | com\example\stream\StreamServer.kt | 292 | Connection: close\r\n\r\n
+109 | com\example\stream\StreamServer.kt | 304 | /frame.jpg
+110 | com\example\stream\StreamServer.kt | 304 | /snapshot.jpg
+111 | com\example\stream\StreamServer.kt | 306 | HTTP/1.1 200 OK\r\n
+112 | com\example\stream\StreamServer.kt | 307 | Content-Type: image/jpeg\r\n
+113 | com\example\stream\StreamServer.kt | 308 | Content-Length: ${frame.size}\r\n
+114 | com\example\stream\StreamServer.kt | 309 | Access-Control-Allow-Origin: *\r\n
+115 | com\example\stream\StreamServer.kt | 310 | Cache-Control: no-cache, no-store, must-revalidate, max-age=0\r\n
+116 | com\example\stream\StreamServer.kt | 311 | Pragma: no-cache\r\n
+117 | com\example\stream\StreamServer.kt | 312 | Connection: close\r\n\r\n
+118 | com\example\stream\StreamServer.kt | 318 | /ping
+119 | com\example\stream\StreamServer.kt | 318 | /status
+120 | com\example\stream\StreamServer.kt | 319 | {\"status\":\"ok\",\"server\":true,\"streaming\":$isStreamingFrames,\"clients\":${activeClients.get()},\"resolution\":\"$lastResolution\",\"fps\":${_stats.value.fps},\"bitrate\":${_stats.value.bitrateKbps}}
+121 | com\example\stream\StreamServer.kt | 320 | HTTP/1.1 200 OK\r\n
+122 | com\example\stream\StreamServer.kt | 321 | Content-Type: application/json\r\n
+123 | com\example\stream\StreamServer.kt | 322 | Access-Control-Allow-Origin: *\r\n
+124 | com\example\stream\StreamServer.kt | 323 | Cache-Control: no-cache, no-store\r\n
+125 | com\example\stream\StreamServer.kt | 324 | Content-Length: ${json.toByteArray().size}\r\n
+126 | com\example\stream\StreamServer.kt | 325 | Connection: close\r\n\r\n
+127 | com\example\stream\StreamServer.kt | 331 | /touch
+128 | com\example\stream\StreamServer.kt | 338 | action
+129 | com\example\stream\StreamServer.kt | 339 | x
+130 | com\example\stream\StreamServer.kt | 340 | y
+131 | com\example\stream\StreamServer.kt | 343 | back
+132 | com\example\stream\StreamServer.kt | 343 | home
+133 | com\example\stream\StreamServer.kt | 343 | recents
+134 | com\example\stream\StreamServer.kt | 350 | {\"status\":\"ok\"}
+135 | com\example\stream\StreamServer.kt | 351 | HTTP/1.1 200 OK\r\n
+136 | com\example\stream\StreamServer.kt | 352 | Content-Type: application/json\r\n
+137 | com\example\stream\StreamServer.kt | 353 | Access-Control-Allow-Origin: *\r\n
+138 | com\example\stream\StreamServer.kt | 354 | Cache-Control: no-cache, no-store\r\n
+139 | com\example\stream\StreamServer.kt | 355 | Content-Length: ${json.toByteArray().size}\r\n
+140 | com\example\stream\StreamServer.kt | 356 | Connection: close\r\n\r\n
+141 | com\example\stream\StreamServer.kt | 366 | HTTP/1.1 200 OK\r\n
+142 | com\example\stream\StreamServer.kt | 367 | Content-Type: text/html; charset=utf-8\r\n
+143 | com\example\stream\StreamServer.kt | 368 | Access-Control-Allow-Origin: *\r\n
+144 | com\example\stream\StreamServer.kt | 369 | Cache-Control: no-cache, no-store\r\n
+145 | com\example\stream\StreamServer.kt | 370 | Content-Length: ${htmlBytes.size}\r\n
+146 | com\example\stream\StreamServer.kt | 371 | Connection: close\r\n\r\n
+147 | com\example\stream\StreamServer.kt | 387 | ${width}x${height}
+148 | com\example\stream\StreamServer.kt | 419 | --automirror_frame\r\n
+149 | com\example\stream\StreamServer.kt | 420 | Content-Type: image/jpeg\r\n
+150 | com\example\stream\StreamServer.kt | 421 | Content-Length: ${jpegBytes.size}\r\n\r\n
+151 | com\example\stream\StreamServer.kt | 428 | \r\n
+152 | com\example\stream\StreamServer.kt | 566 | 🚗 CastDrive
+153 | com\example\stream\StreamServer.kt | 585 | en
+154 | com\example\stream\StreamServer.kt | 587 | utf-8
+155 | com\example\stream\StreamServer.kt | 588 | viewport
+156 | com\example\stream\StreamServer.kt | 588 | width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no
+157 | com\example\stream\StreamServer.kt | 595 | Segoe UI
+158 | com\example\stream\StreamServer.kt | 679 | streamContainer
+159 | com\example\stream\StreamServer.kt | 680 | hud
+160 | com\example\stream\StreamServer.kt | 681 | badge
+161 | com\example\stream\StreamServer.kt | 682 | badge
+162 | com\example\stream\StreamServer.kt | 682 | statusBadge
+163 | com\example\stream\StreamServer.kt | 684 | videoStream
+164 | com\example\stream\StreamServer.kt | 684 | /stream
+165 | com\example\stream\StreamServer.kt | 684 | Car Screen Mirror
+166 | com\example\stream\StreamServer.kt | 685 | canvasStream
+167 | com\example\stream\StreamServer.kt | 685 | display: none;
+168 | com\example\stream\StreamServer.kt | 686 | carAudio
+169 | com\example\stream\StreamServer.kt | 686 | none
+170 | com\example\stream\StreamServer.kt | 687 | controls
+171 | com\example\stream\StreamServer.kt | 688 | btn
+172 | com\example\stream\StreamServer.kt | 688 | sendKey('back')
+173 | com\example\stream\StreamServer.kt | 688 | background: rgba(239, 68, 68, 0.2); border-color: #EF4444; color: #FCA5A5;
+174 | com\example\stream\StreamServer.kt | 689 | btn
+175 | com\example\stream\StreamServer.kt | 689 | sendKey('home')
+176 | com\example\stream\StreamServer.kt | 689 | background: rgba(56, 189, 248, 0.2); border-color: #38BDF8; color: #38BDF8;
+177 | com\example\stream\StreamServer.kt | 690 | btn
+178 | com\example\stream\StreamServer.kt | 690 | sendKey('recents')
+179 | com\example\stream\StreamServer.kt | 690 | background: rgba(168, 85, 247, 0.2); border-color: #A855F7; color: #D8B4FE;
+180 | com\example\stream\StreamServer.kt | 691 | btn
+181 | com\example\stream\StreamServer.kt | 691 | btnAudio
+182 | com\example\stream\StreamServer.kt | 691 | toggleAudio()
+183 | com\example\stream\StreamServer.kt | 691 | background: rgba(14, 165, 233, 0.2); border-color: #38BDF8; color: #38BDF8;
+184 | com\example\stream\StreamServer.kt | 692 | btn
+185 | com\example\stream\StreamServer.kt | 692 | btnFit
+186 | com\example\stream\StreamServer.kt | 692 | toggleFit()
+187 | com\example\stream\StreamServer.kt | 693 | btn
+188 | com\example\stream\StreamServer.kt | 693 | toggleFullscreen()
+189 | com\example\stream\StreamServer.kt | 694 | btn
+190 | com\example\stream\StreamServer.kt | 694 | rotateScreen()
+191 | com\example\stream\StreamServer.kt | 695 | btn
+192 | com\example\stream\StreamServer.kt | 695 | btnMode
+193 | com\example\stream\StreamServer.kt | 695 | toggleMode()
+194 | com\example\stream\StreamServer.kt | 696 | btn
+195 | com\example\stream\StreamServer.kt | 696 | reloadStream()
+196 | com\example\stream\StreamServer.kt | 702 | CastDrive Car Stereo Stream
+197 | com\example\stream\StreamServer.kt | 702 | CastDrive 车机投屏
+198 | com\example\stream\StreamServer.kt | 702 | Connecting...
+199 | com\example\stream\StreamServer.kt | 702 | Car Screen Mirror
+200 | com\example\stream\StreamServer.kt | 702 | ◀ Back
+201 | com\example\stream\StreamServer.kt | 702 | ● Home
+202 | com\example\stream\StreamServer.kt | 702 | ▢ Recents
+203 | com\example\stream\StreamServer.kt | 702 | 🔊 Play Audio (No BT)
+204 | com\example\stream\StreamServer.kt | 702 | Aspect: Fit
+205 | com\example\stream\StreamServer.kt | 702 | ⛶ Fullscreen
+206 | com\example\stream\StreamServer.kt | 702 | 🔄 Rotate
+207 | com\example\stream\StreamServer.kt | 702 | Mode: Auto
+208 | com\example\stream\StreamServer.kt | 702 | ⚡ Refresh
+209 | com\example\stream\StreamServer.kt | 702 | 🔊 Audio Live
+210 | com\example\stream\StreamServer.kt | 702 | 🔇 Unmute Audio
+211 | com\example\stream\StreamServer.kt | 702 | Aspect: Fill
+212 | com\example\stream\StreamServer.kt | 702 | Mode: Canvas
+213 | com\example\stream\StreamServer.kt | 702 | 模式：Canvas
+214 | com\example\stream\StreamServer.kt | 702 | Mode: MJPEG
+215 | com\example\stream\StreamServer.kt | 702 | 模式：MJPEG
+216 | com\example\stream\StreamServer.kt | 702 | Live
+217 | com\example\stream\StreamServer.kt | 702 | 🟡 Server Online - Waiting for Phone...
+218 | com\example\stream\StreamServer.kt | 702 | 🟢 Connected
+219 | com\example\stream\StreamServer.kt | 702 | 🔴 Reconnecting...
+220 | com\example\stream\StreamServer.kt | 702 | 🔴 Phone Disconnected
+221 | com\example\touch\TouchController.kt | 13 | AutoMirrorTouch
+222 | com\example\touch\TouchController.kt | 74 | down
+223 | com\example\touch\TouchController.kt | 81 | move
+224 | com\example\touch\TouchController.kt | 85 | up
+225 | com\example\touch\TouchController.kt | 110 | back
+226 | com\example\touch\TouchController.kt | 111 | home
+227 | com\example\touch\TouchController.kt | 112 | recents
+228 | com\example\util\AndroidAutoHelper.kt | 12 | AndroidAutoHelper
+229 | com\example\util\AndroidAutoHelper.kt | 13 | com.google.android.projection.gearhead
+230 | com\example\util\AndroidAutoHelper.kt | 24 | com.google.android.projection.gearhead.companion.settings.DefaultSettingsActivity
+231 | com\example\util\AndroidAutoHelper.kt | 45 | package:$GEARHEAD_PACKAGE
+232 | com\example\util\TetheringHelper.kt | 16 | TetheringHelper
+233 | com\example\util\TetheringHelper.kt | 24 | com.android.settings
+234 | com\example\util\TetheringHelper.kt | 24 | com.android.settings.TetherSettings
+235 | com\example\util\TetheringHelper.kt | 25 | android.settings.TETHER_SETTINGS
+236 | com\example\util\TetheringHelper.kt | 26 | com.android.settings.TETHER_SETTINGS
+237 | com\example\viewmodel\MirrorViewModel.kt | 143 | Android Phone
+238 | com\example\ui\components\CommonComponents.kt | 153 | refresh_network_button
+239 | com\example\ui\components\CommonComponents.kt | 190 | tab_sender
+240 | com\example\ui\components\CommonComponents.kt | 200 | tab_receiver
+241 | com\example\ui\components\CommonComponents.kt | 210 | tab_web_guide
+242 | com\example\ui\components\CommonComponents.kt | 220 | tab_pc_display
+243 | com\example\ui\components\CommonComponents.kt | 230 | tab_guide
+244 | com\example\ui\screens\PcDisplayScreen.kt | 409 | USB
+245 | com\example\ui\screens\ReceiverScreen.kt | 300 | USB
+246 | com\example\ui\screens\ReceiverScreen.kt | 351 | connect_usb_tethering_button
+247 | com\example\ui\screens\ReceiverScreen.kt | 465 | ${device.ip} • ${device.connectionType.title}
+248 | com\example\ui\screens\ReceiverScreen.kt | 536 | manual_ip_input
+249 | com\example\ui\screens\ReceiverScreen.kt | 547 | connect_manual_button
+250 | com\example\ui\screens\ReceiverScreen.kt | 617 | down
+251 | com\example\ui\screens\ReceiverScreen.kt | 619 | up
+252 | com\example\ui\screens\ReceiverScreen.kt | 621 | move
+253 | com\example\ui\screens\ReceiverScreen.kt | 624 | hover
+254 | com\example\ui\screens\ReceiverScreen.kt | 716 | ⚡ ${stats.latencyMs}ms
+255 | com\example\ui\screens\ReceiverScreen.kt | 724 | 🎬 ${stats.fps} fps
+256 | com\example\ui\screens\ReceiverScreen.kt | 732 | 📶 ${stats.bitrateKbps} kbps
+257 | com\example\ui\screens\ReceiverScreen.kt | 807 | back
+258 | com\example\ui\screens\ReceiverScreen.kt | 814 | home
+259 | com\example\ui\screens\ReceiverScreen.kt | 821 | recents
+260 | com\example\ui\screens\ReceiverScreen.kt | 842 | $rotationAngle°
+261 | com\example\ui\screens\SenderScreen.kt | 126 | $primaryIp:8088
+262 | com\example\ui\screens\SenderScreen.kt | 127 | http://$primaryIp:8080
+263 | com\example\ui\screens\SenderScreen.kt | 210 | toggle_mirror_button
+264 | com\example\ui\screens\SenderScreen.kt | 288 | USB
+265 | com\example\ui\screens\SenderScreen.kt | 507 | ${net.interfaceName} (${net.ipAddress})
+266 | com\example\ui\screens\SenderScreen.kt | 523 | HTTP :8080
+267 | com\example\ui\screens\SenderScreen.kt | 564 | TCP :8088
+268 | com\example\ui\screens\SenderScreen.kt | 598 | ${stats.fps} fps
+269 | com\example\ui\screens\SenderScreen.kt | 604 | ${stats.bitrateKbps} kbps
+270 | com\example\ui\screens\SenderScreen.kt | 610 | ~${stats.latencyMs} ms
+271 | com\example\ui\screens\SenderScreen.kt | 733 | com.google.android.apps.maps
+272 | com\example\ui\screens\SenderScreen.kt | 733 | https://maps.google.com
+273 | com\example\ui\screens\SenderScreen.kt | 738 | Waze
+274 | com\example\ui\screens\SenderScreen.kt | 741 | com.waze
+275 | com\example\ui\screens\SenderScreen.kt | 746 | Spotify
+276 | com\example\ui\screens\SenderScreen.kt | 749 | com.spotify.music
+277 | com\example\ui\screens\SenderScreen.kt | 757 | com.google.android.dialer
+278 | com\example\ui\screens\SenderScreen.kt | 783 | Android Auto
+279 | com\example\ui\screens\SetupGuideScreen.kt | 346 | ${index + 1}. $step
+280 | com\example\ui\screens\WebGuideScreen.kt | 70 | http://$hostIp:8080

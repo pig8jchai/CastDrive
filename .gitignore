@@ -25,3 +25,7 @@ bin-release-standalone/
 desktop-client/bin/
 desktop-client/obj/
 **/build/
+
+*.jks
+/dist/
+/signing/
