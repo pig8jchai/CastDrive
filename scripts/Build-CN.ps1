@@ -1,4 +1,4 @@
-param([string]$SdkRoot='C:\CastDriveBuild\sdk', [string]$JavaHome='C:\CastDriveBuild\jdk\jdk-21.0.13.1+2', [string]$KeyStore='C:\CastDriveBuild\signing\castdrive-cn.jks')
+﻿param([string]$SdkRoot='C:\CastDriveBuild\sdk', [string]$JavaHome='C:\CastDriveBuild\jdk\jdk-21.0.13.1+2', [string]$KeyStore='C:\CastDriveBuild\signing\castdrive-cn.jks')
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot -Parent
 $env:JAVA_HOME=$JavaHome
@@ -13,11 +13,11 @@ try {
  if ($LASTEXITCODE -ne 0) { throw 'Gradle 构建失败。' }
  $out=Join-Path $repo 'dist'
  New-Item -ItemType Directory -Force $out | Out-Null
- $apk=Join-Path $out 'CastDrive-2.0.0-CN.1.apk'
+ $apk=Join-Path $out 'CastDrive-2.0.0-CN.2-Standalone.apk'
  Copy-Item -LiteralPath 'app\build\outputs\apk\release\app-release.apk' -Destination $apk
  & "$SdkRoot\build-tools\36.0.0\apksigner.bat" verify --verbose --print-certs $apk
  if ($LASTEXITCODE -ne 0) { throw 'APK 签名验证失败。' }
- (Get-FileHash -Algorithm SHA256 -LiteralPath $apk).Hash.ToLower()+'  '+(Split-Path $apk -Leaf) | Set-Content -Encoding ascii (Join-Path $out 'SHA256SUMS.txt')
+ (Get-FileHash -Algorithm SHA256 -LiteralPath $apk).Hash.ToLower()+'  '+(Split-Path $apk -Leaf) | Set-Content -Encoding ascii (Join-Path $out 'SHA256SUMS-CN.2.txt')
 } finally { Pop-Location }
 
 

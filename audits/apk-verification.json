@@ -1,16 +1,17 @@
 {
-  "apk": "dist\\CastDrive-2.0.0-CN.1.apk",
-  "sha256": "aa1133f9e7aba0519444d54d373ee08af29bb7543de1b8b71d30e124f4c38060",
+  "apk": "dist\\CastDrive-2.0.0-CN.2-Standalone.apk",
+  "sha256": "1a7d2958111b82b799b7b4ccb10b634281d790b62d25542d24618fa4c1ebcc0e",
   "minSdk": 24,
   "targetSdk": 36,
-  "version": "2.0.0-CN.1",
+  "version": "2.0.0-CN.2",
   "abis": [
     "arm64-v8a",
     "armeabi-v7a",
     "x86",
     "x86_64"
   ],
-  "permissionsIdenticalToOfficialApk": true,
+  "permissionsIdenticalAfterNormalizingApplicationId": true,
+  "applicationId": "com.aistudio.automirror.cxkmv.cn",
   "nativeLibrariesIdenticalToOfficialApk": true,
   "nativeLibraries": [
     "lib/arm64-v8a/libandroidx.graphics.path.so",

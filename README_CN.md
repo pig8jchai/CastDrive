@@ -1,6 +1,6 @@
 # CastDrive 中文版
 
-基于 RSR-Projects/CastDrive 官方 v2.0.0，版本 2.0.0-CN.1。原作者 RSR-Projects，MIT 许可证，完整声明见 LICENSE。此为本地汉化构建，与官方发行签名不同。
+基于 RSR-Projects/CastDrive 官方 v2.0.0，版本 2.0.0-CN.2。原作者 RSR-Projects，MIT 许可证，完整声明见 LICENSE。此为本地汉化构建，与官方发行签名不同。
 
 ## 手机和车机使用
 
@@ -20,9 +20,11 @@
 
 ## 安装与签名
 
-包名保持 com.aistudio.automirror.cxkmv。由于签名不同，无法覆盖官方 APK，也不能与其同包名共存；如系统提示签名冲突，需要自行备份设置后卸载官方版本，再安装中文版。安装后需要重新启用无障碍等授权。
+本次使用独立包名 `com.aistudio.automirror.cxkmv.cn`，版本 2.0.0-CN.2（versionCode 4），可与官方英文版同时安装，无需卸载原版。应用名称为 CastDrive 中文版，使用此前中文版专用签名密钥。
 
-本次没有改包名。独立包名会改变无障碍组件身份、Android Auto 的安装来源与宿主识别，虽然投屏协议看起来不依赖包名，但必须经过实机验证才能确认所有功能。未获得额外授权前不执行该改动。
+独立版的数据和授权与原版隔离：需要重新授予录屏、音频权限，并在系统无障碍设置中启用“CastDrive 中文版”的服务。应用内部类名和 namespace 仍为 com.example；组件通过类引用及当前包名定位，不需要改动反向触控实现。
+
+Android Auto 将独立版识别为新应用，可能需要重新检查启动器和安装来源，实际识别及投屏需实机测试。两版保留相同网络端口和发现协议，上游在打开应用时就监听 8080／8088 端口，因此在同一设备切换版本前，请到系统“设置 → 应用”中强行停止另一版，再打开目标版本。仅点击“停止投屏”可能仍占用端口。这不影响两版同时安装。手机和车机可均安装独立版，原版可保留。
 
 ## 编译和签名
 
@@ -42,17 +44,17 @@ $env:KEY_PASSWORD = $env:STORE_PASSWORD
 
 脚本支持 -SdkRoot、-JavaHome、-KeyStore 参数（密钥创建脚本不需要 SDK）。如需代理，在当前 PowerShell 为 Java 配置 JAVA_TOOL_OPTIONS。密钥默认保存在 C:\CastDriveBuild\signing\castdrive-cn.jks，本次密钥密码单独保存在该目录的 password.txt；请妥善备份该目录，后续中文版更新必须使用同一密钥。不要将其放入公共仓库。
 
-输出位于 dist\CastDrive-2.0.0-CN.1.apk，附 SHA256SUMS.txt。Build-CN.ps1 会实际构建 release、运行 lint 并验证签名。
+输出位于 dist\CastDrive-2.0.0-CN.2-Standalone.apk，附 SHA256SUMS-CN.2.txt。Build-CN.ps1 会实际构建 release、运行 lint 并验证签名。
 
 ## 后续同步官方版本
 
-原始英文 README.md 和 LICENSE 保留；官方源码与标签保存在本地 Git 对象中。基线记录见 UPSTREAM_CN.json。汉化位于独立本地分支 l10n/zh-CN，没有向官方推送。
+原始英文 README.md 和 LICENSE 保留；官方源码与标签保存在本地 Git 对象中。基线记录见 UPSTREAM_CN.json。汉化位于独立本地分支 l10n/zh-CN-standalone，没有向官方推送。
 
 ```powershell
 git status  # 确保已提交或备份本地更改
 git fetch origin --tags
-git switch l10n/zh-CN
-git switch -c l10n/zh-CN-next
+git switch l10n/zh-CN-standalone
+git switch -c l10n/zh-CN-standalone-next
 git merge <新正式版本标签>
 ```
 
