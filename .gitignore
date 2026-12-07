@@ -29,3 +29,9 @@ desktop-client/obj/
 *.jks
 /dist/
 /signing/
+
+# 本地构建产物与审计原始输出（2026-12-07 补齐仓库时排除）
+artifacts/
+.publication/
+audits/windows-startup/
+
