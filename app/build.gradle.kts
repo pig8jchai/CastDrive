@@ -10,11 +10,11 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.automirror.cxkmv"
+    applicationId = "com.aistudio.automirror.cxkmv.alpha"
     minSdk = 24
     targetSdk = 36
-    versionCode = 3
-    versionName = "2.0.0"
+    versionCode = 4
+    versionName = "2.0.0-pig8j-alpha.1"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -30,12 +30,6 @@ android {
         keyPassword = System.getenv("KEY_PASSWORD")
       }
     }
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
-    }
   }
 
   buildTypes {
@@ -46,18 +40,15 @@ android {
       val releaseKeystore = signingConfigs.getByName("release")
       if (releaseKeystore.storeFile?.exists() == true) {
         signingConfig = releaseKeystore
-      } else {
-        // Fallback to existing repository debug.keystore when custom release keystore is not provided
-        // Ensures the generated APK is signed with the existing certificate and installable on devices
-        signingConfig = signingConfigs.getByName("debugConfig")
       }
     }
-    debug { signingConfig = signingConfigs.getByName("debugConfig") }
   }
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
   }
+  // Only the three existing upstream Android Auto lint errors are baselined.
+  lint { baseline = file("lint-baseline.xml") }
   buildFeatures {
     compose = true
     buildConfig = true

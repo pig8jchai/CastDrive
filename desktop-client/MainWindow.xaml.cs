@@ -33,8 +33,9 @@ namespace CastDrivePC
     public class DisplayTargetOption
     {
         public StreamTargetType TargetType { get; set; }
-        public string Title { get; set; } = "";
-        public string DeviceName { get; set; } = "";
+        public Func<string> TitleForCurrentLanguage { get; init; } = () => "";
+            public string Title => TitleForCurrentLanguage();
+            public string DeviceName { get; set; } = "";
         public int X { get; set; }
         public int Y { get; set; }
         public int LocalX { get; set; }
@@ -362,11 +363,50 @@ namespace CastDrivePC
             try { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2); } catch { }
 
             InitializeComponent();
+            UiLanguage.SelectedValuePath = "Tag";
+            UiLanguage.SelectedValue = UiText.LanguagePreference;
+            UiLanguage.SelectionChanged += (_, _) =>
+            {
+                if (UiLanguage.SelectedValue is string language)
+                    ChangeLanguage(language);
+            };
             Loaded += MainWindow_Loaded;
             Closing += MainWindow_Closing;
 
             _statsTimer.Interval = TimeSpan.FromSeconds(1);
             _statsTimer.Tick += StatsTimer_Tick;
+        }
+
+        private readonly Dictionary<FrameworkElement, Action> _localizedState = new();
+
+        private void SetLocalizedText(FrameworkElement control, string key, params object?[] args)
+        {
+            void Render()
+            {
+                var text = UiText.Get(key, args);
+                if (control is TextBlock label) label.Text = text;
+                else if (control is ContentControl button) button.Content = text;
+            }
+            _localizedState[control] = Render;
+            Render();
+        }
+
+        private void ChangeLanguage(string preference, bool remember = true)
+        {
+            string language = UiText.ResolveLanguage(preference);
+            if (remember && UiText.SaveLanguage(preference) is string error)
+                MessageBox.Show(this, error, "CastDrive", MessageBoxButton.OK, MessageBoxImage.Warning);
+            if (language == UiText.Language) return;
+            UiText.ApplyLanguage(language);
+            foreach (var render in _localizedState.Values) render();
+            int previousTarget = CmbTargetMode.SelectedIndex;
+            for (int i = 0; i < _targetOptions.Count; i++)
+                CmbTargetMode.Items[i] = _targetOptions[i].Title;
+            if (previousTarget >= 0 && previousTarget < CmbTargetMode.Items.Count)
+                CmbTargetMode.SelectedIndex = previousTarget;
+            UpdateSelectedTargetInfo();
+
+
         }
 
         protected override void OnSourceInitialized(EventArgs e)
@@ -452,14 +492,14 @@ namespace CastDrivePC
                     h = Math.Max(h, primaryPhysicalH);
                 }
 
-                string label = isPrimary
-                    ? $"🖥️ Display {monitorIndex} (Primary - {w}x{h}) [{devName}]"
-                    : $"🖥️ Display {monitorIndex} (Extended 2nd Monitor - {w}x{h}) [{devName}] ⭐ RECOMMENDED";
+                int displayIndex = monitorIndex;
 
                 var opt = new DisplayTargetOption
                 {
                     TargetType = StreamTargetType.FullDisplay,
-                    Title = label,
+                    TitleForCurrentLanguage = () => isPrimary
+                        ? UiText.Get("StatusDisplaymonitorIndexPrimarywxhdevName", displayIndex, w, h, devName)
+                        : UiText.Get("StatusDisplaymonitorIndexExtended2ndMonitorwxhdevNameRECOMMENDED", displayIndex, w, h, devName),
                     DeviceName = devName,
                     X = mi.rcMonitor.Left,
                     Y = mi.rcMonitor.Top,
@@ -487,7 +527,7 @@ namespace CastDrivePC
                 var opt = new DisplayTargetOption
                 {
                     TargetType = StreamTargetType.FullDisplay,
-                    Title = $"🖥️ Primary Display ({primaryPhysicalW}x{primaryPhysicalH}) [Full Screen / No Crop]",
+                    TitleForCurrentLanguage = () => UiText.Get("StatusPrimaryDisplayprimaryPhysicalWxprimaryPhysicalHFullScreenNoCrop", primaryPhysicalW, primaryPhysicalH),
                     DeviceName = @"\\.\DISPLAY1",
                     X = 0,
                     Y = 0,
@@ -508,7 +548,7 @@ namespace CastDrivePC
             var rightHalf = new DisplayTargetOption
             {
                 TargetType = StreamTargetType.SplitRightHalf,
-                Title = $"📐 Virtual Split Workspace: Right Half ({halfW}x{baseScreen.Height}) [Side-by-Side]",
+                TitleForCurrentLanguage = () => UiText.Get("StatusVirtualSplitWorkspaceRightHalfhalfWxbaseScreenHeightSidebySide", halfW, baseScreen.Height),
                 DeviceName = baseScreen.DeviceName,
                 X = baseScreen.X + halfW,
                 Y = baseScreen.Y,
@@ -524,7 +564,7 @@ namespace CastDrivePC
             var leftHalf = new DisplayTargetOption
             {
                 TargetType = StreamTargetType.SplitLeftHalf,
-                Title = $"📐 Virtual Split Workspace: Left Half ({halfW}x{baseScreen.Height}) [Side-by-Side]",
+                TitleForCurrentLanguage = () => UiText.Get("StatusVirtualSplitWorkspaceLeftHalfhalfWxbaseScreenHeightSidebySide", halfW, baseScreen.Height),
                 DeviceName = baseScreen.DeviceName,
                 X = baseScreen.X,
                 Y = baseScreen.Y,
@@ -541,7 +581,7 @@ namespace CastDrivePC
             var appWindowOpt = new DisplayTargetOption
             {
                 TargetType = StreamTargetType.AppWindow,
-                Title = "🪟 Dedicated App Window Projection (Select specific app window below)",
+                TitleForCurrentLanguage = () => UiText.Get("StatusDedicatedAppWindowProjectionSelectspecificappwindowbelow"),
                 DeviceName = "",
                 X = 0,
                 Y = 0,
@@ -558,14 +598,14 @@ namespace CastDrivePC
             int physCount = rawMonitors.Count;
             if (physCount > 1)
             {
-                TxtMonitorsCount.Text = $"{physCount} Displays Detected (Extended 2nd Monitor Ready!)";
+                SetLocalizedText(TxtMonitorsCount, "StatusphysCountDisplaysDetectedExtended2ndMonitorReady", physCount);
                 BadgeMonitorsCount.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0x33, 0x10, 0xB9, 0x81));
                 TxtMonitorsCount.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x10, 0xB9, 0x81));
                 NoticeSingleDisplay.Visibility = Visibility.Collapsed;
             }
             else
             {
-                TxtMonitorsCount.Text = "1 Physical Display (Extended modes available below)";
+                SetLocalizedText(TxtMonitorsCount, "Status1PhysicalDisplayExtendedmodesavailablebelow");
                 BadgeMonitorsCount.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0x33, 0xF5, 0x9E, 0x0B));
                 TxtMonitorsCount.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xF5, 0x9E, 0x0B));
                 NoticeSingleDisplay.Visibility = Visibility.Visible;
@@ -608,12 +648,12 @@ namespace CastDrivePC
                 string desc = _selectedTarget.TargetType switch
                 {
                     StreamTargetType.FullDisplay => _selectedTarget.IsPrimary
-                        ? $"Streaming: Primary Display 1 ({_selectedTarget.Width}x{_selectedTarget.Height}) [Mirroring]"
-                        : $"Streaming: Extended 2nd Monitor ({_selectedTarget.Width}x{_selectedTarget.Height} - {_selectedTarget.DeviceName}) [True 2nd Display]",
-                    StreamTargetType.SplitRightHalf => $"Streaming: Virtual Split Workspace (Right Half - {_selectedTarget.Width}x{_selectedTarget.Height})",
-                    StreamTargetType.SplitLeftHalf => $"Streaming: Virtual Split Workspace (Left Half - {_selectedTarget.Width}x{_selectedTarget.Height})",
-                    StreamTargetType.AppWindow => "Streaming: Dedicated App Window",
-                    _ => $"Streaming: {_selectedTarget.Title}"
+                        ? UiText.Get("StatusStreamingPrimaryDisplay1selectedTargetWidthxselectedTargetHeightM", _selectedTarget.Width, _selectedTarget.Height)
+                        : UiText.Get("StatusStreamingExtended2ndMonitorselectedTargetWidthxselectedTargetHeig", _selectedTarget.Width, _selectedTarget.Height, _selectedTarget.DeviceName),
+                    StreamTargetType.SplitRightHalf => UiText.Get("StatusStreamingVirtualSplitWorkspaceRightHalfselectedTargetWidthxselect", _selectedTarget.Width, _selectedTarget.Height),
+                    StreamTargetType.SplitLeftHalf => UiText.Get("StatusStreamingVirtualSplitWorkspaceLeftHalfselectedTargetWidthxselecte", _selectedTarget.Width, _selectedTarget.Height),
+                    StreamTargetType.AppWindow => UiText.Get("StatusStreamingDedicatedAppWindow"),
+                    _ => UiText.Get("StatusStreamingselectedTargetTitle", _selectedTarget.Title)
                 };
                 TxtSelectedTargetInfo.Text = desc;
             }
@@ -672,52 +712,128 @@ namespace CastDrivePC
 
         #region Network Display & Refresh
 
-        private string GetLocalIpAddress()
+        private sealed record PcNetwork(string Id, string Name, IPAddress Address, IPAddress? Broadcast, int Priority)
         {
+            public string Label => $"{Name} · {Address}";
+        }
+
+        private volatile PcNetwork? _pcNetwork;
+        private string _pcNetworkPreference = "auto";
+        private bool _populatingPcNetworks;
+        private bool _pcNetworkServerRunning;
+
+        private static bool IsCandidateAddress(IPAddress address)
+        {
+            if (address.AddressFamily != AddressFamily.InterNetwork || IPAddress.IsLoopback(address))
+                return false;
+            byte[] b = address.GetAddressBytes();
+            return b[0] != 0 && b[0] < 224
+                && !(b[0] == 169 && b[1] == 254)
+                && !(b[0] == 198 && b[1] is 18 or 19);
+        }
+
+        private static IPAddress? GetSubnetBroadcast(IPAddress address, int prefixLength)
+        {
+            if (prefixLength <= 0 || prefixLength > 30) return null;
+            var bytes = address.GetAddressBytes();
+            for (int i = 0; i < 4; i++)
+            {
+                int bits = Math.Clamp(prefixLength - i * 8, 0, 8);
+                bytes[i] |= (byte)(255 >> bits);
+            }
+            return new IPAddress(bytes);
+        }
+
+        private static List<PcNetwork> ListPcNetworks()
+        {
+            var networks = new List<PcNetwork>();
+            foreach (var nic in NetworkInterface.GetAllNetworkInterfaces())
+            {
+                if (nic.OperationalStatus != OperationalStatus.Up ||
+                    nic.NetworkInterfaceType is NetworkInterfaceType.Loopback or NetworkInterfaceType.Tunnel)
+                    continue;
+
+                var name = $"{nic.Name} {nic.Description}";
+                if (new[] { "Mihomo", "Meta Tunnel", "Clash", "Wintun", "WireGuard", "Tailscale" }
+                    .Any(word => name.Contains(word, StringComparison.OrdinalIgnoreCase)))
+                    continue;
+
+                try
+                {
+                    var properties = nic.GetIPProperties();
+                    bool gateway = properties.GatewayAddresses.Any(g => g.Address.AddressFamily == AddressFamily.InterNetwork
+                                                                        && !g.Address.Equals(IPAddress.Any));
+                    bool virtualAdapter = new[] { "virtual", "vEthernet", "Hyper-V", "VMware", "VirtualBox" }
+                        .Any(word => name.Contains(word, StringComparison.OrdinalIgnoreCase));
+                    foreach (var unicast in properties.UnicastAddresses)
+                    {
+                        var ip = unicast.Address;
+                        if (!IsCandidateAddress(ip)) continue;
+                        bool tethered = !virtualAdapter && ip.ToString().StartsWith("192.168.42.", StringComparison.Ordinal);
+                        int priority = tethered ? 0 : virtualAdapter ? 4 : gateway ? 1 : 2;
+                        networks.Add(new PcNetwork($"{nic.Id}/{ip}", nic.Name, ip,
+                            GetSubnetBroadcast(ip, unicast.PrefixLength), priority));
+                    }
+                }
+                catch (NetworkInformationException) { }
+            }
+            return networks.OrderBy(n => n.Priority).ThenBy(n => n.Name, StringComparer.OrdinalIgnoreCase).ThenBy(n => n.Id).ToList();
+        }
+
+        private void RefreshPcNetworks()
+        {
+            var networks = ListPcNetworks();
+            var manual = networks.FirstOrDefault(n => n.Id == _pcNetworkPreference);
+            if (manual == null) _pcNetworkPreference = "auto";
+            _pcNetwork = manual ?? networks.FirstOrDefault();
+            _populatingPcNetworks = true;
             try
             {
-                var interfaces = NetworkInterface.GetAllNetworkInterfaces()
-                    .Where(i => i.OperationalStatus == OperationalStatus.Up &&
-                                i.NetworkInterfaceType != NetworkInterfaceType.Loopback)
-                    .ToList();
-
-                // Check for USB tethering (often starts with 192.168.42.)
-                foreach (var iface in interfaces)
-                {
-                    var props = iface.GetIPProperties();
-                    foreach (var addr in props.UnicastAddresses)
-                    {
-                        if (addr.Address.AddressFamily == AddressFamily.InterNetwork)
-                        {
-                            string ip = addr.Address.ToString();
-                            if (ip.StartsWith("192.168.42.")) return ip;
-                        }
-                    }
-                }
-
-                // Regular Wi-Fi or Ethernet
-                foreach (var iface in interfaces)
-                {
-                    var props = iface.GetIPProperties();
-                    foreach (var addr in props.UnicastAddresses)
-                    {
-                        if (addr.Address.AddressFamily == AddressFamily.InterNetwork && !addr.Address.ToString().StartsWith("169.254."))
-                        {
-                            return addr.Address.ToString();
-                        }
-                    }
-                }
+                PcNetworkPicker.Items.Clear();
+                var auto = new ComboBoxItem { Tag = "auto" };
+                auto.SetResourceReference(ContentControl.ContentProperty, "UiPcNetworkAuto");
+                PcNetworkPicker.Items.Add(auto);
+                foreach (var n in networks)
+                    PcNetworkPicker.Items.Add(new ComboBoxItem { Tag = n, Content = n.Label });
+                PcNetworkPicker.SelectedIndex = manual == null ? 0 : networks.IndexOf(manual) + 1;
             }
-            catch { }
-            return "127.0.0.1";
+            finally { _populatingPcNetworks = false; }
         }
+
+        private void PcNetworkPicker_DropDownOpened(object sender, EventArgs e)
+        {
+            RefreshNetworkDisplay();
+        }
+
+        private void PcNetworkPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_populatingPcNetworks || PcNetworkPicker.SelectedItem is not ComboBoxItem item) return;
+            var manual = item.Tag as PcNetwork;
+            _pcNetworkPreference = manual?.Id ?? "auto";
+            _pcNetwork = manual ?? ListPcNetworks().FirstOrDefault();
+            RenderNetworkDisplay();
+        }
+
+        private string GetLocalIpAddress() => _pcNetwork?.Address.ToString() ?? "127.0.0.1";
 
         private void RefreshNetworkDisplay()
         {
+            RefreshPcNetworks();
+            RenderNetworkDisplay();
+        }
+
+        private void RenderNetworkDisplay()
+        {
             string ip = GetLocalIpAddress();
-            bool isUsb = ip.StartsWith("192.168.42.");
-            TxtHeaderNetwork.Text = isUsb ? $"⚡ USB Tethering Active ({ip})" : $"📶 Wi-Fi ({ip})";
+            bool isUsb = ip.StartsWith("192.168.42.", StringComparison.Ordinal);
+            SetLocalizedText(TxtHeaderNetwork, isUsb ? "StatusUSBTetheringActiveip" : "StatusWiFiip", ip);
             TxtWebUrlPreview.Text = $"http://{ip}:{DEFAULT_HTTP_PORT}";
+            if (_pcNetwork == null)
+                SetLocalizedText(TxtServerStatus, "UiPcNetworkUnavailable");
+            else if (_pcNetworkServerRunning)
+                SetLocalizedText(TxtServerStatus, "StatusSecondDisplayServerRunningonlocalIpDEFAULTTCPPORT", ip, DEFAULT_TCP_PORT);
+            else
+                SetLocalizedText(TxtServerStatus, "UiPcNetworkSelected", _pcNetwork.Name, ip);
         }
 
         private void BtnRefreshNet_Click(object sender, RoutedEventArgs e)
@@ -803,7 +919,7 @@ namespace CastDrivePC
                                     if (_tcpClient == null || !_tcpClient.Connected)
                                     {
                                         TxtIpAddress.Text = ip;
-                                        TxtStatusBadge.Text = $"Detected: {senderName}";
+                                        SetLocalizedText(TxtStatusBadge, "StatusDetectedsenderName", senderName);
                                         DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xF5, 0xD4));
                                     }
                                 });
@@ -825,12 +941,12 @@ namespace CastDrivePC
             string ip = TxtIpAddress.Text.Trim();
             if (string.IsNullOrEmpty(ip))
             {
-                MessageBox.Show("Please enter your phone's IP address.", "CastDrive", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(UiText.Get("StatusPleaseenteryourphonesIPaddress"), "CastDrive", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             BtnConnect.IsEnabled = false;
-            BtnConnect.Content = "CONNECTING...";
+            SetLocalizedText(BtnConnect, "StatusCONNECTING");
 
             try
             {
@@ -847,13 +963,13 @@ namespace CastDrivePC
                 BtnConnect.Visibility = Visibility.Collapsed;
                 BtnDisconnect.Visibility = Visibility.Visible;
                 BtnConnect.IsEnabled = true;
-                BtnConnect.Content = "CONNECT";
+                SetLocalizedText(BtnConnect, "StatusCONNECT");
 
                 PlaceholderPanel.Visibility = Visibility.Collapsed;
                 VideoContainer.Visibility = Visibility.Visible;
                 StatsBadge.Visibility = Visibility.Visible;
 
-                TxtStatusBadge.Text = $"Streaming {ip}";
+                SetLocalizedText(TxtStatusBadge, "StatusStreamingip", ip);
                 DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xF5, 0xD4));
 
                 _lastFpsTime = Stopwatch.GetTimestamp();
@@ -871,8 +987,8 @@ namespace CastDrivePC
             catch (Exception ex)
             {
                 BtnConnect.IsEnabled = true;
-                BtnConnect.Content = "CONNECT";
-                MessageBox.Show($"Could not connect to {ip}:{DEFAULT_TCP_PORT}.\n\nEnsure:\n1. 'START TRANSMITTER' is active on your phone.\n2. PC & Phone are connected to same Wi-Fi or USB tether.\n\nError: {ex.Message}", "Connection Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+                SetLocalizedText(BtnConnect, "StatusCONNECT");
+                MessageBox.Show(UiText.Get("StatusCouldnotconnecttoipDEFAULTTCPPORTnnEnsuren1STARTTRANSMITTERisacti", ip, DEFAULT_TCP_PORT, ex.Message), UiText.Get("StatusConnectionFailed"), MessageBoxButton.OK, MessageBoxImage.Error);
                 Disconnect();
             }
         }
@@ -896,14 +1012,14 @@ namespace CastDrivePC
                 BtnConnect.Visibility = Visibility.Visible;
                 BtnDisconnect.Visibility = Visibility.Collapsed;
                 BtnConnect.IsEnabled = true;
-                BtnConnect.Content = "CONNECT";
+                SetLocalizedText(BtnConnect, "StatusCONNECT");
 
                 PlaceholderPanel.Visibility = Visibility.Visible;
                 VideoContainer.Visibility = Visibility.Collapsed;
                 StatsBadge.Visibility = Visibility.Collapsed;
                 ScreenImage.Source = null;
 
-                TxtStatusBadge.Text = "Ready";
+                SetLocalizedText(TxtStatusBadge, "StatusReady");
                 DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x10, 0xB9, 0x81));
             });
         }
@@ -959,8 +1075,8 @@ namespace CastDrivePC
                         _ = Dispatcher.InvokeAsync(() =>
                         {
                             ScreenImage.Source = bitmap;
-                            TxtResolution.Text = $"Res: {bitmap.PixelWidth}x{bitmap.PixelHeight}";
-                            TxtLatency.Text = $"Latency: ~{(int)Math.Max(5, latencyMs)} ms";
+                            SetLocalizedText(TxtResolution, "StatusResbitmapPixelWidthxbitmapPixelHeight", bitmap.PixelWidth, bitmap.PixelHeight);
+                            SetLocalizedText(TxtLatency, "StatusLatencyintMathMax5latencyMsms", (int)Math.Max(5, latencyMs));
                         }, System.Windows.Threading.DispatcherPriority.Render);
                     }
                     catch { }
@@ -997,8 +1113,8 @@ namespace CastDrivePC
             int fps = (int)((currentFrames - _lastFrameCount) / elapsedSec);
             long kbps = (long)(((currentBytes - _lastByteCount) * 8) / (elapsedSec * 1000));
 
-            TxtFps.Text = $"FPS: {fps}";
-            TxtBitrate.Text = $"Bitrate: {kbps} kbps";
+            SetLocalizedText(TxtFps, "StatusFPSfps", fps);
+            SetLocalizedText(TxtBitrate, "StatusBitratekbpskbps", kbps);
 
             _lastFrameCount = currentFrames;
             _lastByteCount = currentBytes;
@@ -1223,14 +1339,14 @@ namespace CastDrivePC
         {
             _currentRotationAngle = (_currentRotationAngle + 90) % 360;
             ScreenRotateTransform.Angle = _currentRotationAngle;
-            BtnRotate.Content = $"↻ Rotate ({_currentRotationAngle}°)";
+            SetLocalizedText(BtnRotate, "StatusRotatecurrentRotationAngle", _currentRotationAngle);
         }
 
         private void BtnAspect_Click(object sender, RoutedEventArgs e)
         {
             _isFillMode = !_isFillMode;
             VideoViewbox.Stretch = _isFillMode ? System.Windows.Media.Stretch.Fill : System.Windows.Media.Stretch.Uniform;
-            BtnAspect.Content = _isFillMode ? "Aspect: Fill" : "Aspect: Fit";
+            SetLocalizedText(BtnAspect, _isFillMode ? "StatusAspectFill" : "StatusAspectFit");
         }
 
         private void BtnFullscreen_Click(object sender, RoutedEventArgs e) => ToggleFullscreen();
@@ -1244,13 +1360,13 @@ namespace CastDrivePC
                 _previousState = WindowState;
                 WindowStyle = WindowStyle.None;
                 WindowState = WindowState.Maximized;
-                BtnFullscreen.Content = "Exit Fullscreen";
+                SetLocalizedText(BtnFullscreen, "StatusExitFullscreen");
             }
             else
             {
                 WindowStyle = _previousStyle;
                 WindowState = _previousState;
-                BtnFullscreen.Content = "⛶ Fullscreen";
+                SetLocalizedText(BtnFullscreen, "StatusFullscreen");
             }
         }
 
@@ -1275,7 +1391,7 @@ namespace CastDrivePC
 
             _serverCts = new CancellationTokenSource();
             var token = _serverCts.Token;
-            string localIp = GetLocalIpAddress();
+            RefreshNetworkDisplay();
 
             try
             {
@@ -1289,9 +1405,10 @@ namespace CastDrivePC
 
                 BtnStartServer.Visibility = Visibility.Collapsed;
                 BtnStopServer.Visibility = Visibility.Visible;
-                ServerActiveBanner.Visibility = Visibility.Visible;
-                TxtServerStatus.Text = $"Second Display Server Running on {localIp}:{DEFAULT_TCP_PORT}";
-                TxtStatusBadge.Text = "Server Active";
+                _pcNetworkServerRunning = true;
+                TxtServerStats.Visibility = Visibility.Visible;
+                RenderNetworkDisplay();
+                SetLocalizedText(TxtStatusBadge, "StatusServerActive");
                 DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xF5, 0xD4));
 
                 // 1. Accept TCP clients (Android CastDrive app)
@@ -1301,7 +1418,7 @@ namespace CastDrivePC
                 Task.Run(() => AcceptHttpClientsLoop(_serverHttpListener, token), token);
 
                 // 3. UDP Beacon Broadcast (every 1.5s) so Phone detects this PC automatically!
-                Task.Run(() => BroadcastServerBeaconsLoop(localIp, token), token);
+                Task.Run(() => BroadcastServerBeaconsLoop(token), token);
 
                 // 4. Ultra-low latency uncropped screen capture loop
                 int fps = CmbQuality.SelectedIndex == 0 ? 60 : (CmbQuality.SelectedIndex == 1 ? 30 : 25);
@@ -1310,7 +1427,7 @@ namespace CastDrivePC
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to start PC Display Server: {ex.Message}", "Server Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(UiText.Get("StatusFailedtostartPCDisplayServerexMessage", ex.Message), UiText.Get("StatusServerError"), MessageBoxButton.OK, MessageBoxImage.Error);
                 StopPcDisplayServer();
             }
         }
@@ -1343,8 +1460,10 @@ namespace CastDrivePC
             {
                 BtnStartServer.Visibility = Visibility.Visible;
                 BtnStopServer.Visibility = Visibility.Collapsed;
-                ServerActiveBanner.Visibility = Visibility.Collapsed;
-                TxtStatusBadge.Text = "Ready";
+                _pcNetworkServerRunning = false;
+                TxtServerStats.Visibility = Visibility.Collapsed;
+                RenderNetworkDisplay();
+                SetLocalizedText(TxtStatusBadge, "StatusReady");
                 DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x10, 0xB9, 0x81));
             });
         }
@@ -1379,6 +1498,19 @@ namespace CastDrivePC
 
                     var reader = new StreamReader(stream, Encoding.ASCII);
                     string? line = await reader.ReadLineAsync(token);
+                    // Legacy Android clients ask for audio even on the video-only PC display.
+                    // Never send MJPEG bytes to their PCM audio player.
+                    var request = line?.Split(' ', 3, StringSplitOptions.RemoveEmptyEntries);
+                    if (request is { Length: 3 } && request[0] == "GET"
+                        && request[1].Split('?', 2)[0].Equals("/audio", StringComparison.OrdinalIgnoreCase))
+                    {
+                        using (client)
+                        {
+                            var empty = Encoding.ASCII.GetBytes("HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n");
+                            await stream.WriteAsync(empty, token);
+                        }
+                        continue;
+                    }
                     if (line != null && line.StartsWith("GET"))
                     {
                         string header = "HTTP/1.1 200 OK\r\n" +
@@ -1502,33 +1634,38 @@ namespace CastDrivePC
             }
         }
 
-        private async Task BroadcastServerBeaconsLoop(string localIp, CancellationToken token)
+        private async Task BroadcastServerBeaconsLoop(CancellationToken token)
         {
-            using var udp = new UdpClient();
-            udp.EnableBroadcast = true;
-
-            string machineName = Environment.MachineName;
-
-            while (!token.IsCancellationRequested)
+            try
             {
-                try
+                while (!token.IsCancellationRequested)
                 {
-                    string json = $"{{\"type\":\"castdrive_beacon\",\"role\":\"pc_display_server\",\"name\":\"{machineName} (PC Display)\",\"ip\":\"{localIp}\",\"port\":{DEFAULT_TCP_PORT},\"tcpPort\":{DEFAULT_TCP_PORT},\"webPort\":{DEFAULT_HTTP_PORT},\"timestamp\":{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}}}";
-                    byte[] data = Encoding.UTF8.GetBytes(json);
-                    var bAddrs = GetBroadcastAddresses();
-                    foreach (var addr in bAddrs)
+                    var network = _pcNetwork;
+                    if (network?.Broadcast is IPAddress destination)
                     {
                         try
                         {
-                            await udp.SendAsync(data, data.Length, new IPEndPoint(addr, UDP_DISCOVERY_PORT));
+                            using var udp = new UdpClient(new IPEndPoint(network.Address, 0));
+                            udp.EnableBroadcast = true;
+                            var data = JsonSerializer.SerializeToUtf8Bytes(new
+                            {
+                                type = "castdrive_beacon",
+                                role = "pc_display_server",
+                                name = $"{Environment.MachineName} (PC Display)",
+                                ip = network.Address.ToString(),
+                                port = DEFAULT_TCP_PORT,
+                                tcpPort = DEFAULT_TCP_PORT,
+                                webPort = DEFAULT_HTTP_PORT,
+                                timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+                            });
+                            await udp.SendAsync(data, data.Length, new IPEndPoint(destination, UDP_DISCOVERY_PORT));
                         }
-                        catch { }
+                        catch (SocketException) { }
                     }
+                    await Task.Delay(1500, token);
                 }
-                catch { }
-
-                await Task.Delay(1500, token);
             }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         }
 
         private async Task ScreenCaptureLoop(int targetFps, int jpegQuality, CancellationToken token)
@@ -1693,7 +1830,7 @@ namespace CastDrivePC
                                         Dispatcher.Invoke(() =>
                                         {
                                             string shortTitle = target.Title.Split('[')[0].Trim();
-                                            TxtServerStats.Text = $"Streaming {captureW}x{captureH} ({shortTitle}) | Connected: {_serverClients.Count} phone(s)";
+                                            SetLocalizedText(TxtServerStats, "StatusStreamingcaptureWxcaptureHshortTitleConnectedserverClientsCountph", captureW, captureH, shortTitle, _serverClients.Count);
                                         });
                                     }
                                 }
@@ -1711,12 +1848,12 @@ namespace CastDrivePC
 
         private void BtnSetupIddCx_Click(object sender, RoutedEventArgs e)
         {
-            var msg = "To use your phone as a genuine extended secondary monitor (<kbd>Win</kbd> + <kbd>P</kbd> Extend):\n\n" +
-                      "1. Windows needs an Indirect Display Driver (IddCx) to create a virtual 2nd screen.\n" +
-                      "2. The recommended 100% open-source tool is Virtual-Display-Driver (by VirtualDrivers / MikeTheTech - MIT License).\n\n" +
-                      "Would you like to open the official open-source GitHub release page to download the 1-click installer?";
+            var msg = UiText.Get("StatusTouseyourphoneasagenuineextendedsecondarymonitorkbdWinkbdkbdPkbdE") +
+                      UiText.Get("Status1WindowsneedsanIndirectDisplayDriverIddCxtocreateavirtual2ndscree") +
+                      UiText.Get("Status2Therecommended100opensourcetoolisVirtualDisplayDriverbyVirtualDr") +
+                      UiText.Get("StatusWouldyouliketoopentheofficialopensourceGitHubreleasepagetodownloa");
 
-            var res = MessageBox.Show(msg, "Microsoft IddCx Virtual Display Driver", MessageBoxButton.YesNo, MessageBoxImage.Information);
+            var res = MessageBox.Show(msg, UiText.Get("StatusMicrosoftIddCxVirtualDisplayDriver"), MessageBoxButton.YesNo, MessageBoxImage.Information);
             if (res == MessageBoxResult.Yes)
             {
                 try

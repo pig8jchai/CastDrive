@@ -1,0 +1,144 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="UiCastDriveAutomotiveScreenMirroringSecondDisplay" xml:space="preserve">CastDrive - 手機螢幕鏡像與第二螢幕</sys:String>
+    <sys:String x:Key="UiLOWLATENCY" xml:space="preserve">低延遲</sys:String>
+    <sys:String x:Key="UiLocalNetworkActive" xml:space="preserve">📶 區域網路已連線</sys:String>
+    <sys:String x:Key="UiReady" xml:space="preserve">就緒</sys:String>
+    <sys:String x:Key="UiRefresh" xml:space="preserve">⟳ 重新整理</sys:String>
+    <sys:String x:Key="UiRefreshDisplaysNetwork" xml:space="preserve">重新整理顯示器與網路</sys:String>
+    <sys:String x:Key="UiCastPhone" xml:space="preserve">📱 手機螢幕鏡像</sys:String>
+    <sys:String x:Key="UiReceiveAndroidScreen" xml:space="preserve">接收 Android 手機畫面</sys:String>
+    <sys:String x:Key="UiPCDisplay" xml:space="preserve">🖥️ 電腦螢幕鏡像</sys:String>
+    <sys:String x:Key="UiSecondScreenspacedesk" xml:space="preserve">手機作為第二螢幕</sys:String>
+    <sys:String x:Key="UiBrowser" xml:space="preserve">🌐 瀏覽器</sys:String>
+    <sys:String x:Key="UiZeroInstallStream" xml:space="preserve">免安裝觀看</sys:String>
+    <sys:String x:Key="UiSetupGuide" xml:space="preserve">❓ 使用指南</sys:String>
+    <sys:String x:Key="UiHowToSpacedesk" xml:space="preserve">螢幕鏡像與擴充套件屏設定</sys:String>
+    <sys:String x:Key="UiAudio" xml:space="preserve">🔊 聲音</sys:String>
+    <sys:String x:Key="UiFitFill" xml:space="preserve">適應 / 填滿</sys:String>
+    <sys:String x:Key="UiRotate" xml:space="preserve">↻ 旋轉</sys:String>
+    <sys:String x:Key="UiFullscreen" xml:space="preserve">⛶ 全螢幕</sys:String>
+    <sys:String x:Key="UiPhoneIP" xml:space="preserve">手機 IP：</sys:String>
+    <sys:String x:Key="UiCONNECT" xml:space="preserve">連線</sys:String>
+    <sys:String x:Key="UiDISCONNECT" xml:space="preserve">斷開連線</sys:String>
+    <sys:String x:Key="UiReadytoReceivePhoneMirror" xml:space="preserve">等待接收手機螢幕鏡像</sys:String>
+    <sys:String x:Key="UiConnectyourAndroidphonetodisplaythescreenwithrealtimereversetouch" xml:space="preserve">連接 Android 手機，即可顯示手機畫面，並使用即時反向控制與低延遲音訊。</sys:String>
+    <sys:String x:Key="UiQuickSteps" xml:space="preserve">快速開始：</sys:String>
+    <sys:String x:Key="Ui1OpenCastDriveonyourphoneandtapSTARTTRANSMITTER" xml:space="preserve">1. 在手機上開啟 CastDrive，點選「開始傳送」（START TRANSMITTER）。</sys:String>
+    <sys:String x:Key="Ui2EnsurePhonePCareonthesameWiFiHotspotorUSBCable" xml:space="preserve">2. 手機和電腦需連線同一 Wi-Fi、熱點或 USB 共享網路。</sys:String>
+    <sys:String x:Key="Ui3ClickCONNECTabovePhoneIPisautomaticallyfilledin" xml:space="preserve">3. 點選上方「連線」（發現手機後會自動填寫 IP）。</sys:String>
+    <sys:String x:Key="UiFPS0" xml:space="preserve">影格率：0</sys:String>
+    <sys:String x:Key="UiBitrate0kbps" xml:space="preserve">位元速率：0 kbps</sys:String>
+    <sys:String x:Key="UiRes0x0" xml:space="preserve">解析度：0x0</sys:String>
+    <sys:String x:Key="UiLatency0ms" xml:space="preserve">延遲：約 0 ms</sys:String>
+    <sys:String x:Key="UiPCSecondDisplayServer" xml:space="preserve">電腦第二螢幕服務</sys:String>
+    <sys:String x:Key="UiSPACEDESKEXTENDEDDESKTOP" xml:space="preserve">第二螢幕 / 擴充套件桌面</sys:String>
+    <sys:String x:Key="UiTurnsyourphoneortabletintoanindependentsecondarymonitorwithtouchs" xml:space="preserve">將手機或平板作為第二螢幕，並支援觸控反向控制。</sys:String>
+    <sys:String x:Key="UiWindowsMultiMonitorStatus" xml:space="preserve">Windows 多顯示器狀態</sys:String>
+    <sys:String x:Key="Ui1PhysicalDisplayDetected" xml:space="preserve">檢測到 1 臺物理顯示器</sys:String>
+    <sys:String x:Key="UiHowWindowsMultiMonitorSpacedeskwork" xml:space="preserve">💡 如何使用 Windows 多顯示器與擴充套件桌面：</sys:String>
+    <sys:String x:Key="UiWindowsrequiresaseconddisplayoutputdevicetoenableExtendDesktopWin" xml:space="preserve">Windows 需要第二個顯示輸出裝置才能啟用「擴充套件桌面」（Win + P）。可按需要選擇以下方式：</sys:String>
+    <sys:String x:Key="Ui1MicrosoftIddCxVirtualDisplayDriverTheopensourcedriversametechnol" xml:space="preserve">1. ⚡ IddCx 虛擬顯示驅動：使用開源驅動在 Windows 中建立虛擬第二顯示器，無需額外硬體。</sys:String>
+    <sys:String x:Key="Ui2VirtualSplitWorkspaceSplitsyourwidescreensoyourphonedisplaysther" xml:space="preserve">2. 📐 分屏工作區：將寬屏拆分，讓手機顯示其中一半畫面。</sys:String>
+    <sys:String x:Key="Ui3AppWindowProjectionStreamaspecificappBrowserCodeNotesDiscordexcl" xml:space="preserve">3. 🪟 應用視窗螢幕鏡像：僅將指定應用視窗（瀏覽器、編輯器或筆記等）傳送到手機。</sys:String>
+    <sys:String x:Key="UiSetupMicrosoftIddCxDriverSpacedeskMethod" xml:space="preserve">⚡ 設定 IddCx 虛擬顯示驅動</sys:String>
+    <sys:String x:Key="UiInstallormanageopensourceMicrosoftIndirectDisplayDriverIddCx" xml:space="preserve">安裝或管理開源間接顯示驅動（IddCx）</sys:String>
+    <sys:String x:Key="UiWindowsDisplaySettings" xml:space="preserve">⚙ Windows 顯示設定</sys:String>
+    <sys:String x:Key="UiWindowsExtendWinP" xml:space="preserve">⛶ 擴充套件桌面（Win + P）</sys:String>
+    <sys:String x:Key="UiSecondDisplayStreamingConfiguration" xml:space="preserve">第二螢幕螢幕鏡像設定</sys:String>
+    <sys:String x:Key="UiRefreshMonitors" xml:space="preserve">⟳ 重新整理顯示器</sys:String>
+    <sys:String x:Key="UiDetectnewlyconnectedorenabledmonitors" xml:space="preserve">檢測新連線或啟用的顯示器</sys:String>
+    <sys:String x:Key="UiScreenWorkspaceTarget" xml:space="preserve">顯示器 / 工作區：</sys:String>
+    <sys:String x:Key="UiStreamingDisplay2Extended2ndMonitor" xml:space="preserve">螢幕鏡像目標：顯示器 2（擴充套件螢幕）</sys:String>
+    <sys:String x:Key="UiPerformancePreset" xml:space="preserve">畫質與效能：</sys:String>
+    <sys:String x:Key="UiUltraFast60FPSNativeUncroppedDPI" xml:space="preserve">極速（60 幀，原始尺寸）</sys:String>
+    <sys:String x:Key="UiBalanced30FPSCrispSmooth" xml:space="preserve">均衡（30 幀，清晰流暢）</sys:String>
+    <sys:String x:Key="UiHighResolutionFullNativeResolution" xml:space="preserve">高畫質（完整原始解析度）</sys:String>
+    <sys:String x:Key="UiRefreshWindows" xml:space="preserve">⟳ 重新整理視窗</sys:String>
+    <sys:String x:Key="UiSTARTSECONDDISPLAYSERVER" xml:space="preserve">▶ 啟動第二螢幕服務</sys:String>
+    <sys:String x:Key="UiSTOPSERVER" xml:space="preserve">■ 停止服務</sys:String>
+    <sys:String x:Key="UiServerrunningonport8088BroadcastingUDPbeacon" xml:space="preserve">服務埠：8088；正在廣播發現訊號</sys:String>
+    <sys:String x:Key="UiStreaming0FPS0ClientsConnected" xml:space="preserve">影格率：0；已連線裝置：0</sys:String>
+    <sys:String x:Key="UiHowtoUseasanExtendedSecondMonitor" xml:space="preserve">如何使用擴充套件螢幕</sys:String>
+    <sys:String x:Key="Ui1ClickSTARTSECONDDISPLAYSERVERabove" xml:space="preserve">1. 點選上方「啟動第二螢幕服務」。</sys:String>
+    <sys:String x:Key="Ui2OnyourAndroidphonetapthePCDisplaytabnexttoBrowser" xml:space="preserve">2. 在Android 手機中開啟「電腦螢幕鏡像」（PC Display）選項卡。</sys:String>
+    <sys:String x:Key="Ui3YourPCwillappearautomaticallyinthelisttapCONNECT" xml:space="preserve">3. 電腦將自動出現在列表中，點選連線。</sys:String>
+    <sys:String x:Key="Ui4Thefullscreeniscapturedatnativeresolutionwithzerocutoffsidesandp" xml:space="preserve">4. 以原始解析度顯示完整畫面；在手機上觸控即可控制電腦滑鼠。</sys:String>
+    <sys:String x:Key="UiZeroInstallInBrowserReceiver" xml:space="preserve">🌐 免安裝瀏覽器接收端</sys:String>
+    <sys:String x:Key="UiNodesktopinstallationrequiredAnycomputerortabletonthesamenetworkc" xml:space="preserve">同一網路中的電腦或平板可透過瀏覽器觀看，無需安裝桌面客戶端。</sys:String>
+    <sys:String x:Key="UiLocalWebAddress" xml:space="preserve">本機網頁網址：</sys:String>
+    <sys:String x:Key="UiOpeninDefaultBrowser" xml:space="preserve">在預設瀏覽器中開啟</sys:String>
+    <sys:String x:Key="UiCastDrivePCAndroidSetupGuide" xml:space="preserve">📖 CastDrive 電腦與安卓使用指南</sys:String>
+    <sys:String x:Key="UiModeAPhoneScreenMirrortoPC" xml:space="preserve">模式 A：手機螢幕鏡像到電腦</sys:String>
+    <sys:String x:Key="UiStartCastDriveonAndroidTapSTARTTRANSMITTERInCastDrivePCclickCONNE" xml:space="preserve">• 在Android 手機開啟 CastDrive ➔ 點選開始傳送 ➔ 在電腦端點選「連線」。</sys:String>
+    <sys:String x:Key="UiModeBPhoneasSecondDisplayforPCSpacedeskStyle" xml:space="preserve">模式 B：手機作為電腦第二螢幕</sys:String>
+    <sys:String x:Key="UiInCastDrivePCswitchtoPCDisplaytabClickSTARTSECONDDISPLAYSERVEROnA" xml:space="preserve">• 在電腦端切換到「電腦螢幕鏡像」，點選「啟動第二螢幕服務」。
+• 在Android 手機上開啟「電腦螢幕鏡像」，點選電腦名稱連線。
+• 以完整物理解析度顯示畫面，不裁切邊緣。</sys:String>
+    <sys:String x:Key="UiZeroLatencywithUSBTethering" xml:space="preserve">透過 USB 共享網路降低延遲</sys:String>
+    <sys:String x:Key="UiPlugyourphoneintoPCwithaUSBcableandenableUSBTetheringinAndroidnet" xml:space="preserve">• 用 USB 線連線手機與電腦，在安卓網路設定中啟用「USB 網路共享」。實際延遲取決於裝置和連線狀況。</sys:String>
+    <sys:String x:Key="UiShortcuts" xml:space="preserve">⌨ 快捷鍵：</sys:String>
+    <sys:String x:Key="UiEscBackHHomeRRecentsF11Fullscreen" xml:space="preserve">Esc 返回 · H 主螢幕 · R 最近任務 · F11 全螢幕</sys:String>
+    <sys:String x:Key="UiSendBackEsc" xml:space="preserve">返回（Esc）</sys:String>
+    <sys:String x:Key="UiSendHomeH" xml:space="preserve">主螢幕（H）</sys:String>
+    <sys:String x:Key="UiSendRecentsR" xml:space="preserve">最近任務（R）</sys:String>
+    <sys:String x:Key="StatusDisplaymonitorIndexPrimarywxhdevName" xml:space="preserve">🖥️ 顯示器 {0}（主螢幕 - {1}x{2}）[{3}]</sys:String>
+    <sys:String x:Key="StatusDisplaymonitorIndexExtended2ndMonitorwxhdevNameRECOMMENDED" xml:space="preserve">🖥️ 顯示器 {0}（擴充套件螢幕 - {1}x{2}）[{3}] ⭐ 推薦</sys:String>
+    <sys:String x:Key="StatusPrimaryDisplayprimaryPhysicalWxprimaryPhysicalHFullScreenNoCrop" xml:space="preserve">🖥️ 主顯示器（{0}x{1}）[完整畫面]</sys:String>
+    <sys:String x:Key="StatusVirtualSplitWorkspaceRightHalfhalfWxbaseScreenHeightSidebySide" xml:space="preserve">📐 分屏工作區：右半屏（{0}x{1}）</sys:String>
+    <sys:String x:Key="StatusVirtualSplitWorkspaceLeftHalfhalfWxbaseScreenHeightSidebySide" xml:space="preserve">📐 分屏工作區：左半屏（{0}x{1}）</sys:String>
+    <sys:String x:Key="StatusDedicatedAppWindowProjectionSelectspecificappwindowbelow" xml:space="preserve">🪟 應用視窗螢幕鏡像（請在下方選擇視窗）</sys:String>
+    <sys:String x:Key="StatusphysCountDisplaysDetectedExtended2ndMonitorReady" xml:space="preserve">檢測到 {0} 臺顯示器（擴充套件螢幕已就緒）</sys:String>
+    <sys:String x:Key="Status1PhysicalDisplayExtendedmodesavailablebelow" xml:space="preserve">1 臺物理顯示器（可使用下方其他模式）</sys:String>
+    <sys:String x:Key="StatusStreamingPrimaryDisplay1selectedTargetWidthxselectedTargetHeightM" xml:space="preserve">螢幕鏡像目標：主顯示器（{0}x{1}）[映象]</sys:String>
+    <sys:String x:Key="StatusStreamingExtended2ndMonitorselectedTargetWidthxselectedTargetHeig" xml:space="preserve">螢幕鏡像目標：擴充套件顯示器（{0}x{1} - {2}）</sys:String>
+    <sys:String x:Key="StatusStreamingVirtualSplitWorkspaceRightHalfselectedTargetWidthxselect" xml:space="preserve">螢幕鏡像目標：右半屏（{0}x{1}）</sys:String>
+    <sys:String x:Key="StatusStreamingVirtualSplitWorkspaceLeftHalfselectedTargetWidthxselecte" xml:space="preserve">螢幕鏡像目標：左半屏（{0}x{1}）</sys:String>
+    <sys:String x:Key="StatusStreamingDedicatedAppWindow" xml:space="preserve">螢幕鏡像目標：應用視窗</sys:String>
+    <sys:String x:Key="StatusStreamingselectedTargetTitle" xml:space="preserve">螢幕鏡像目標：{0}</sys:String>
+    <sys:String x:Key="StatusUSBTetheringActiveip" xml:space="preserve">⚡ USB 網路共享（{0}）</sys:String>
+    <sys:String x:Key="StatusWiFiip" xml:space="preserve">📶 無線網路（{0}）</sys:String>
+    <sys:String x:Key="StatusDetectedsenderName" xml:space="preserve">發現裝置：{0}</sys:String>
+    <sys:String x:Key="StatusPleaseenteryourphonesIPaddress" xml:space="preserve">請輸入手機的 IP 位址。</sys:String>
+    <sys:String x:Key="StatusCONNECTING" xml:space="preserve">正在連線…</sys:String>
+    <sys:String x:Key="StatusCONNECT" xml:space="preserve">連線</sys:String>
+    <sys:String x:Key="StatusReady" xml:space="preserve">就緒</sys:String>
+    <sys:String x:Key="StatusStreamingip" xml:space="preserve">正在接收：{0}</sys:String>
+    <sys:String x:Key="StatusConnectionFailed" xml:space="preserve">連線失敗</sys:String>
+    <sys:String x:Key="StatusResbitmapPixelWidthxbitmapPixelHeight" xml:space="preserve">解析度：{0}x{1}</sys:String>
+    <sys:String x:Key="StatusLatencyintMathMax5latencyMsms" xml:space="preserve">延遲：約 {0} ms</sys:String>
+    <sys:String x:Key="StatusFPSfps" xml:space="preserve">影格率：{0}</sys:String>
+    <sys:String x:Key="StatusBitratekbpskbps" xml:space="preserve">位元速率：{0} kbps</sys:String>
+    <sys:String x:Key="StatusRotatecurrentRotationAngle" xml:space="preserve">↻ 旋轉（{0}°）</sys:String>
+    <sys:String x:Key="StatusAspectFill" xml:space="preserve">畫面：填滿</sys:String>
+    <sys:String x:Key="StatusAspectFit" xml:space="preserve">畫面：適應</sys:String>
+    <sys:String x:Key="StatusExitFullscreen" xml:space="preserve">退出全螢幕</sys:String>
+    <sys:String x:Key="StatusFullscreen" xml:space="preserve">⛶ 全螢幕</sys:String>
+    <sys:String x:Key="StatusSecondDisplayServerRunningonlocalIpDEFAULTTCPPORT" xml:space="preserve">第二螢幕服務執行於 {0}:{1}</sys:String>
+    <sys:String x:Key="StatusServerActive" xml:space="preserve">服務已啟動</sys:String>
+    <sys:String x:Key="StatusFailedtostartPCDisplayServerexMessage" xml:space="preserve">無法啟動電腦螢幕鏡像服務：{0}</sys:String>
+    <sys:String x:Key="StatusServerError" xml:space="preserve">服務錯誤</sys:String>
+    <sys:String x:Key="StatusStreamingcaptureWxcaptureHshortTitleConnectedserverClientsCountph" xml:space="preserve">正在傳送 {0}x{1}（{2}）| 已連線手機：{3}</sys:String>
+    <sys:String x:Key="StatusMicrosoftIddCxVirtualDisplayDriver" xml:space="preserve">IddCx 虛擬顯示驅動</sys:String>
+    <sys:String x:Key="StatusCouldnotconnecttoipDEFAULTTCPPORTnnEnsuren1STARTTRANSMITTERisacti" xml:space="preserve">無法連線到 {0}:{1}。
+
+請檢查：
+1. 手機已開啟傳送端（START TRANSMITTER）。
+2. 電腦和手機處於同一 Wi-Fi 或 USB 共享網路。
+
+錯誤：{2}</sys:String>
+    <sys:String x:Key="StatusTouseyourphoneasagenuineextendedsecondarymonitorkbdWinkbdkbdPkbdE" xml:space="preserve">將手機用作獨立擴充套件螢幕（Win + P → 擴充套件）：
+
+</sys:String>
+    <sys:String x:Key="Status1WindowsneedsanIndirectDisplayDriverIddCxtocreateavirtual2ndscree" xml:space="preserve">1. Windows 需要間接顯示驅動（IddCx）來建立虛擬第二螢幕。
+</sys:String>
+    <sys:String x:Key="Status2Therecommended100opensourcetoolisVirtualDisplayDriverbyVirtualDr" xml:space="preserve">2. 可使用開源 Virtual-Display-Driver（VirtualDrivers / MikeTheTech，MIT 許可）。
+
+</sys:String>
+    <sys:String x:Key="StatusWouldyouliketoopentheofficialopensourceGitHubreleasepagetodownloa" xml:space="preserve">是否開啟該專案的 GitHub 官方釋出頁，檢視並下載安裝程式？</sys:String>
+    <sys:String x:Key="UiFollowSystemLanguage">跟隨系統</sys:String>
+    <sys:String x:Key="UiPcNetworkPicker">第二螢幕網卡</sys:String>
+    <sys:String x:Key="UiPcNetworkAuto">自動選擇網卡</sys:String>
+    <sys:String x:Key="UiPcNetworkStopped">選擇網卡</sys:String>
+    <sys:String x:Key="UiPcNetworkUnavailable">沒有可用網卡</sys:String>
+    <sys:String x:Key="UiPcNetworkSelected">{0} · {1}（服務未啟動）</sys:String>
+</ResourceDictionary>
