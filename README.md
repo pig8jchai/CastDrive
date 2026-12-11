@@ -8,13 +8,11 @@
 
 ## 中文源码与下载
 
-中文维护分支：[`release/zh-CN-2.0.0`](https://github.com/pig8jchai/CastDrive/tree/release/zh-CN-2.0.0)。安卓与 Windows 汉化源码均在该分支，主分支保留上游基线和中文导航。
+中文版在本仓库的 **[Releases（发行页面）](https://github.com/pig8jchai/CastDrive/releases)** 发布。找最新中文版时，请看列表最上方的中文发布条目；标有 **Pre-release** 的是测试版。
 
-已编译的安卓 APK、Windows 完整便携 ZIP、源码 ZIP 与 SHA-256 校验清单见[发行页面](https://github.com/pig8jchai/CastDrive/releases)。请下载完整 Windows 便携包，不要仅复制 EXE。
-
-- 安卓：2.0.0-CN.2 独立共存版，包名 `com.aistudio.automirror.cxkmv.cn`，与官方签名不同，数据和权限独立；同机切换版本前请强行停止另一版，避免固定端口冲突。
-- Windows：简体中文界面与官方安卓图标，采用自包含目录发布。
-- 上游启动问题已提交[问题 #1](https://github.com/RSR-Projects/CastDrive/issues/1)。
+- **下载**：在该版本的 **Assets** 中找安卓 APK 或 Windows 完整便携 ZIP。Windows 版请完整解压后再运行 EXE。
+- **源码**：点击该版本标题下方的标签查看对应源码，也可以从 **Assets → Source code (zip)** 下载。
+- **更新内容与兼容性**：以各版本的发行说明为准，下载前请查看测试范围和安装说明。
 
 ## 维护者的使用范围
 
@@ -33,7 +31,7 @@
 **维护者新增实测结果（2026-11-30）**：Windows 11 中文专业版与荣耀 400 Pro（MagicOS 11.0、Android 17）互联互通通过；通过电脑屏幕反向操作手机屏幕通过。结果由维护者实测反馈，仅适用于上述环境，不等同于全部投屏方向和功能已验收。
 
 - Windows：本地重新构建的英文版、中文版便携包已验证能显示主窗口，中文版四个主要页面已检查。
-- 安卓：中文资源与格式占位符静态检查通过；已核验发布 APK 签名。此前本地 JUnit 记录为 13 项通过，详细验证边界见本分支验证说明。
+- 安卓：中文资源与格式占位符静态检查通过；已核验发布 APK 签名。此前本地 JUnit 记录为 13 项通过，历史测试结果不代表后续版本的验收结果，当前测试范围见对应发行说明。
 - 手机与车机之间的实际视频、音频、反向触控、旋转、USB 共享和 Android Auto 等场景，当前文档不宣称已完成实机验收。
 
 ## Windows 启动问题与使用说明
@@ -42,7 +40,7 @@
 
 - [向原作者汇报的 Issue #1](https://github.com/RSR-Projects/CastDrive/issues/1)
 - [向原作者提交的源码 PR #2](https://github.com/RSR-Projects/CastDrive/pull/2)
-- [下载包含 DLL 与 .NET 运行时的完整中文便携包](https://github.com/pig8jchai/CastDrive/releases/download/v2.0.0-CN.2/CastDrive-Windows-x64-zh-CN.zip)
+- [前往发行页面下载 Windows 完整便携包](https://github.com/pig8jchai/CastDrive/releases)
 
 **中文摘要**：官方 EXE 在本机出现 WPF DLL 加载异常；本机已有 .NET 桌面运行时，根因尚未完全隔离。重建的自包含目录版已可启动。便携包需完整解压，不能只复制 EXE。
 
@@ -58,7 +56,7 @@
 dotnet publish desktop-client/CastDrivePC.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -p:PublishTrimmed=false -o CastDrive-Windows-x64-Portable
 ```
 
-运行或移动目录版时，必须保留整个输出文件夹，包括 EXE、DLL、运行时文件和子目录。只复制 EXE 会遗漏依赖。请先切换到中文维护分支再运行上述命令。
+运行或移动目录版时，必须保留整个输出文件夹，包括 EXE、DLL、运行时文件和子目录。只复制 EXE 会遗漏依赖。请先检出所需发行版对应的标签，再运行上述命令。
 
 ## 后续维护安排
 
