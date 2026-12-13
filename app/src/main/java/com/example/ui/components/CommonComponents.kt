@@ -74,19 +74,18 @@ fun AppHeader(
 ) {
     Surface(
         color = AutoSurface,
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth().testTag("castdrive_header")
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
-                    .weight(1f, fill = false)
+                    .weight(1f)
                     .padding(end = 8.dp)
             ) {
                 Box(
@@ -156,31 +155,39 @@ fun AppHeader(
 
             val activity = LocalActivity.current
             var menuOpen by remember { mutableStateOf(false) }
-            Box {
-                IconButton(onClick = { menuOpen = true }) {
-                    Icon(Icons.Default.Language, androidx.compose.ui.res.stringResource(com.example.R.string.ui_language), tint = AutoSkySecondary)
-                }
-                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                    val system = androidx.compose.ui.res.stringResource(com.example.R.string.system_language)
-                    for ((tag, label) in listOf("" to system, "en" to "English", "zh-CN" to "简体中文", "zh-TW" to "繁體中文")) {
-                        DropdownMenuItem(text = { Text(label) }, onClick = {
-                            menuOpen = false
-                            activity?.let { com.example.i18n.AppLanguage.select(it, tag) }
-                        })
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box {
+                    IconButton(
+                        onClick = { menuOpen = true },
+                        modifier = Modifier.size(48.dp).testTag("language_menu_button")
+                    ) {
+                        Icon(Icons.Default.Language, androidx.compose.ui.res.stringResource(com.example.R.string.ui_language), tint = AutoSkySecondary)
+                    }
+                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                        val system = androidx.compose.ui.res.stringResource(com.example.R.string.system_language)
+                        for ((tag, label) in listOf("" to system, "en" to "English", "zh-CN" to "简体中文", "zh-TW" to "繁體中文")) {
+                            DropdownMenuItem(text = { Text(label) }, onClick = {
+                                menuOpen = false
+                                activity?.let { com.example.i18n.AppLanguage.select(it, tag) }
+                            })
+                        }
                     }
                 }
-            }
-            IconButton(
-                onClick = onRefreshNetworks,
-                modifier = Modifier
-                    .testTag("refresh_network_button")
-                    .size(48.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Refresh,
-                    contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_272),
-                    tint = AutoSkySecondary
-                )
+                IconButton(
+                    onClick = onRefreshNetworks,
+                    modifier = Modifier
+                        .testTag("refresh_network_button")
+                        .size(48.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Refresh,
+                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_272),
+                        tint = AutoSkySecondary
+                    )
+                }
             }
         }
     }
