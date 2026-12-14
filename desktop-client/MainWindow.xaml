@@ -247,6 +247,7 @@
                                 <TextBlock Text="{DynamicResource UiLOWLATENCY}" FontSize="9" FontWeight="ExtraBold" Foreground="{StaticResource AutoCyanPrimary}" />
                             </Border>
                         </StackPanel>
+                        <TextBlock x:Name="TxtHeaderVersion" FontSize="11" Foreground="{StaticResource AutoTextSecondary}" Margin="0,1,0,0" />
                         <TextBlock x:Name="TxtHeaderNetwork" Text="{DynamicResource UiLocalNetworkActive}" FontSize="12" Foreground="{StaticResource AutoTextSecondary}" Margin="0,2,0,0" />
                     </StackPanel>
                 </StackPanel>

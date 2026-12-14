@@ -9,6 +9,7 @@ using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
@@ -363,6 +364,10 @@ namespace CastDrivePC
             try { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2); } catch { }
 
             InitializeComponent();
+            var assembly = typeof(MainWindow).Assembly;
+            TxtHeaderVersion.Text = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+                ?? assembly.GetName().Version?.ToString()
+                ?? string.Empty;
             UiLanguage.SelectedValuePath = "Tag";
             UiLanguage.SelectedValue = UiText.LanguagePreference;
             UiLanguage.SelectionChanged += (_, _) =>

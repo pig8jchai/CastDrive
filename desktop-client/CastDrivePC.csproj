@@ -3,7 +3,8 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <Version>2.0.0-cn0.1</Version>
-    <FileVersion>2.0.0.1</FileVersion>
+    <FileVersion>2.0.0.2</FileVersion>
+    <InformationalVersion>Alpha 20261214-01</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
