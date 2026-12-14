@@ -13,8 +13,8 @@ android {
     applicationId = "com.aistudio.automirror.cxkmv.alpha"
     minSdk = 24
     targetSdk = 36
-    versionCode = 5
-    versionName = "2.0.0-cn0.1-carui-test.1"
+    versionCode = 6
+    versionName = "Alpha 20261214-01"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

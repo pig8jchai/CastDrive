@@ -6,6 +6,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import org.junit.Assert.assertEquals
 import com.example.model.*
 import com.example.ui.components.AppHeader
@@ -34,6 +36,7 @@ class ChineseUiScreenshotTest {
                 }
             }
         }
+        rule.onNodeWithTag("app_version_label").assertIsDisplayed().assertTextEquals(BuildConfig.VERSION_NAME)
         val header = rule.onNodeWithTag("castdrive_header").fetchSemanticsNode().boundsInRoot
         val language = rule.onNodeWithTag("language_menu_button").fetchSemanticsNode().boundsInRoot
         val refresh = rule.onNodeWithTag("refresh_network_button").fetchSemanticsNode().boundsInRoot

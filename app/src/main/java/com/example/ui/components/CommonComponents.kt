@@ -136,6 +136,15 @@ fun AppHeader(
                         }
                     }
 
+                    Text(
+                        text = com.example.BuildConfig.VERSION_NAME,
+                        modifier = Modifier.testTag("app_version_label"),
+                        fontSize = 11.sp,
+                        color = AutoTextSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+
                     val connText = when {
                         primaryNetwork?.isUsbTethering == true -> com.example.i18n.CnStrings.get(com.example.R.string.cn_267, primaryNetwork.ipAddress)
                         primaryNetwork?.isHotspot == true -> com.example.i18n.CnStrings.get(com.example.R.string.cn_268, primaryNetwork.ipAddress)
