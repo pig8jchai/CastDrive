@@ -238,7 +238,7 @@
                 <!-- Branding -->
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Border Width="42" Height="42" CornerRadius="10" Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoCyanPrimary}" BorderThickness="1" Margin="0,0,14,0">
-                        <TextBlock Text="🚗" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <TextBlock Text="🚗" FontSize="22" Foreground="{StaticResource AutoCyanPrimary}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -356,7 +356,7 @@
                         <Border Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="18" Padding="36" MaxWidth="640">
                             <StackPanel HorizontalAlignment="Center">
                                 <Border Width="72" Height="72" CornerRadius="36" Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoCyanPrimary}" BorderThickness="1" HorizontalAlignment="Center" Margin="0,0,0,16">
-                                    <TextBlock Text="📲" FontSize="36" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock Text="📲" FontSize="36" Foreground="{StaticResource AutoCyanPrimary}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                                 <TextBlock Text="{DynamicResource UiReadytoReceivePhoneMirror}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" HorizontalAlignment="Center" Margin="0,0,0,6" />
                                 <TextBlock Text="{DynamicResource UiConnectyourAndroidphonetodisplaythescreenwithrealtimereversetouch}" FontSize="13" Foreground="{StaticResource AutoTextSecondary}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,20" />
@@ -413,7 +413,7 @@
                     <Border Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,0,0,18">
                         <DockPanel LastChildFill="True">
                             <Border Width="56" Height="56" CornerRadius="14" Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoCyanPrimary}" BorderThickness="1" Margin="0,0,16,0">
-                                <TextBlock Text="🖥️" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <TextBlock Text="🖥️" FontSize="28" Foreground="{StaticResource AutoCyanPrimary}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <StackPanel VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
