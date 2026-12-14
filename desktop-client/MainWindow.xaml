@@ -326,9 +326,9 @@
 
                 <!-- Receiver Control Bar -->
                 <Border Grid.Row="0" Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="0,0,0,1" Padding="14,8">
-                    <DockPanel LastChildFill="True">
+                    <WrapPanel x:Name="ReceiverToolbar" Orientation="Horizontal">
                         <!-- Right Controls -->
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel x:Name="ReceiverPlaybackControls" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,3,24,3">
                             <CheckBox x:Name="ChkAudio" Content="{DynamicResource UiAudio}" IsChecked="True" Foreground="{StaticResource AutoTextPrimary}" VerticalAlignment="Center" Margin="0,0,12,0" Checked="ChkAudio_Changed" Unchecked="ChkAudio_Changed" />
                             <Button x:Name="BtnAspect" Content="{DynamicResource UiFitFill}" Style="{StaticResource CockpitBtn}" Margin="0,0,6,0" Click="BtnAspect_Click" />
                             <Button x:Name="BtnRotate" Content="{DynamicResource UiRotate}" Style="{StaticResource CockpitBtn}" Margin="0,0,6,0" Click="BtnRotate_Click" />
@@ -336,9 +336,9 @@
                         </StackPanel>
 
                         <!-- Left IP Input -->
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="{DynamicResource UiPhoneIP}" Foreground="{StaticResource AutoTextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
-                            <Border Width="170" Height="34" Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoBorder}"
+                        <StackPanel x:Name="ReceiverPhoneControls" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,3">
+                            <TextBlock Text="{DynamicResource UiPhoneIP}" Foreground="{StaticResource AutoTextSecondary}" VerticalAlignment="Center" Margin="0,0,12,0" FontWeight="SemiBold" />
+                            <Border x:Name="PhoneIpFrame" Width="170" Height="34" Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoBorder}"
                                     BorderThickness="1" CornerRadius="8" Margin="0,0,10,0">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -371,15 +371,26 @@
                                             </ControlTemplate>
                                         </Button.Template>
                                         <Button.ContextMenu>
-                                            <ContextMenu MinWidth="216" Placement="Bottom" Background="{StaticResource AutoSurfaceElevated}"
-                                                         Foreground="{StaticResource AutoTextPrimary}" BorderBrush="{StaticResource AutoBorder}" Padding="4">
-                                                <ContextMenu.ItemContainerStyle>
-                                                    <Style TargetType="MenuItem">
+                                            <ContextMenu MinWidth="260" MaxWidth="520" Placement="Bottom" VerticalOffset="8"
+                                                         Background="{StaticResource AutoSurfaceElevated}" Foreground="{StaticResource AutoTextPrimary}"
+                                                         BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" Padding="6">
+                                                <ContextMenu.Template>
+                                                    <ControlTemplate TargetType="ContextMenu">
+                                                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                                            <ScrollViewer MaxHeight="320" VerticalScrollBarVisibility="Auto">
+                                                                <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+                                                            </ScrollViewer>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </ContextMenu.Template>
+                                                <ContextMenu.Resources>
+                                                    <Style x:Key="PhoneMenuRow" TargetType="MenuItem">
                                                         <Setter Property="Foreground" Value="{StaticResource AutoTextPrimary}" />
                                                         <Setter Property="Template">
                                                             <Setter.Value>
                                                                 <ControlTemplate TargetType="MenuItem">
-                                                                    <Border x:Name="MenuChrome" Background="Transparent" CornerRadius="5" Padding="10,7">
+                                                                    <Border x:Name="MenuChrome" Background="Transparent" CornerRadius="6" Padding="12,9">
                                                                         <ContentPresenter ContentSource="Header" />
                                                                     </Border>
                                                                     <ControlTemplate.Triggers>
@@ -394,7 +405,7 @@
                                                             </Setter.Value>
                                                         </Setter>
                                                     </Style>
-                                                </ContextMenu.ItemContainerStyle>
+                                                </ContextMenu.Resources>
                                             </ContextMenu>
                                         </Button.ContextMenu>
                                     </Button>
@@ -403,7 +414,7 @@
                             <Button x:Name="BtnConnect" Content="{DynamicResource UiCONNECT}" Style="{StaticResource PrimaryCyanBtn}" Height="34" Click="BtnConnect_Click" Margin="0,0,6,0" />
                             <Button x:Name="BtnDisconnect" Content="{DynamicResource UiDISCONNECT}" Style="{StaticResource DangerRedBtn}" Height="34" Click="BtnDisconnect_Click" Visibility="Collapsed" />
                         </StackPanel>
-                    </DockPanel>
+                    </WrapPanel>
                 </Border>
 
                 <!-- Stage -->

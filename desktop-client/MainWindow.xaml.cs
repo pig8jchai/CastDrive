@@ -930,9 +930,20 @@ namespace CastDrivePC
             var menu = BtnPhonePicker.ContextMenu;
             ForgetExpiredPhones();
             menu.Items.Clear();
+            var rowStyle = (Style)menu.Resources["PhoneMenuRow"];
             foreach (var phone in _discoveredPhones.Values.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase).ThenBy(p => p.Ip))
             {
-                var item = new MenuItem { Header = (phone.Ip == TxtIpAddress.Text.Trim() ? "✓  " : "") + phone.Name + "  ·  " + phone.Ip };
+                string label = phone.Name + "  ·  " + phone.Ip;
+                var row = new StackPanel { Orientation = Orientation.Horizontal };
+                row.Children.Add(new TextBlock
+                {
+                    Width = 22,
+                    Text = phone.Ip == TxtIpAddress.Text.Trim() ? "✓" : "",
+                    Foreground = (System.Windows.Media.Brush)FindResource("AutoCyanPrimary")
+                });
+                row.Children.Add(new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap, MaxWidth = 430 });
+                var item = new MenuItem { Header = row, Style = rowStyle, ToolTip = label };
+                System.Windows.Automation.AutomationProperties.SetName(item, label);
                 item.Click += (_, _) =>
                 {
                     if (_tcpClient != null) return;
@@ -942,8 +953,8 @@ namespace CastDrivePC
                 menu.Items.Add(item);
             }
             if (menu.Items.Count == 0)
-                menu.Items.Add(new MenuItem { Header = UiText.Get("UiNoPhonesDiscovered"), IsEnabled = false });
-            menu.PlacementTarget = BtnPhonePicker;
+                menu.Items.Add(new MenuItem { Header = new TextBlock { Text = UiText.Get("UiNoPhonesDiscovered"), TextWrapping = TextWrapping.Wrap, MaxWidth = 430 }, Style = rowStyle, IsEnabled = false });
+            menu.PlacementTarget = PhoneIpFrame;
             menu.IsOpen = true;
         }
 
