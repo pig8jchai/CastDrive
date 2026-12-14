@@ -890,6 +890,63 @@ namespace CastDrivePC
 
         #region Phone Receiver Mode (Phone -> PC)
 
+        private sealed record DiscoveredPhone(string Name, string Ip, long SeenAt);
+        private readonly Dictionary<string, DiscoveredPhone> _discoveredPhones = new();
+        private bool _settingPhoneIp;
+        private bool _userPickedPhone;
+
+        private void ForgetExpiredPhones()
+        {
+            long cutoff = Environment.TickCount64 - 10000; // Android advertises every 1.5 s.
+            foreach (string key in _discoveredPhones.Where(pair => pair.Value.SeenAt < cutoff).Select(pair => pair.Key).ToArray())
+                _discoveredPhones.Remove(key);
+        }
+
+        private void OnPhoneDiscovered(string name, string ip)
+        {
+            ForgetExpiredPhones();
+            _discoveredPhones[ip] = new DiscoveredPhone(name, ip, Environment.TickCount64);
+            if (_tcpClient != null || _userPickedPhone || _discoveredPhones.Count != 1) return;
+            SetPhoneIp(ip, false);
+            SetLocalizedText(TxtStatusBadge, "StatusDetectedsenderName", name);
+            DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xF5, 0xD4));
+        }
+
+        private void SetPhoneIp(string ip, bool userChoice)
+        {
+            _settingPhoneIp = true;
+            TxtIpAddress.Text = ip;
+            _settingPhoneIp = false;
+            _userPickedPhone = userChoice;
+        }
+
+        private void TxtIpAddress_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (!_settingPhoneIp) _userPickedPhone = !string.IsNullOrWhiteSpace(TxtIpAddress.Text);
+        }
+
+        private void BtnPhonePicker_Click(object sender, RoutedEventArgs e)
+        {
+            var menu = BtnPhonePicker.ContextMenu;
+            ForgetExpiredPhones();
+            menu.Items.Clear();
+            foreach (var phone in _discoveredPhones.Values.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase).ThenBy(p => p.Ip))
+            {
+                var item = new MenuItem { Header = (phone.Ip == TxtIpAddress.Text.Trim() ? "✓  " : "") + phone.Name + "  ·  " + phone.Ip };
+                item.Click += (_, _) =>
+                {
+                    if (_tcpClient != null) return;
+                    SetPhoneIp(phone.Ip, true);
+                    SetLocalizedText(TxtStatusBadge, "StatusDetectedsenderName", phone.Name);
+                };
+                menu.Items.Add(item);
+            }
+            if (menu.Items.Count == 0)
+                menu.Items.Add(new MenuItem { Header = UiText.Get("UiNoPhonesDiscovered"), IsEnabled = false });
+            menu.PlacementTarget = BtnPhonePicker;
+            menu.IsOpen = true;
+        }
+
         private void StartUdpDiscovery()
         {
             _discoveryCts = new CancellationTokenSource();
@@ -919,15 +976,11 @@ namespace CastDrivePC
                                 string senderName = root.TryGetProperty("name", out var nameProp) ? nameProp.GetString() ?? "Phone" : "Phone";
                                 string ip = root.TryGetProperty("ip", out var ipProp) ? ipProp.GetString() ?? result.RemoteEndPoint.Address.ToString() : result.RemoteEndPoint.Address.ToString();
 
-                                Dispatcher.Invoke(() =>
-                                {
-                                    if (_tcpClient == null || !_tcpClient.Connected)
-                                    {
-                                        TxtIpAddress.Text = ip;
-                                        SetLocalizedText(TxtStatusBadge, "StatusDetectedsenderName", senderName);
-                                        DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xF5, 0xD4));
-                                    }
-                                });
+                                if (root.TryGetProperty("role", out var role) && role.GetString() != "sender") continue;
+                                if (!IPAddress.TryParse(ip, out var parsed) || parsed.AddressFamily != AddressFamily.InterNetwork ||
+                                    IPAddress.IsLoopback(parsed) || parsed.Equals(IPAddress.Any) || parsed.Equals(IPAddress.Broadcast)) continue;
+                                string phoneIp = parsed.ToString();
+                                Dispatcher.Invoke(() => OnPhoneDiscovered(senderName, phoneIp));
                             }
                         }
                         catch { }
@@ -944,6 +997,7 @@ namespace CastDrivePC
         private async void BtnConnect_Click(object sender, RoutedEventArgs e)
         {
             string ip = TxtIpAddress.Text.Trim();
+            if (_tcpClient != null) return;
             if (string.IsNullOrEmpty(ip))
             {
                 MessageBox.Show(UiText.Get("StatusPleaseenteryourphonesIPaddress"), "CastDrive", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -951,6 +1005,9 @@ namespace CastDrivePC
             }
 
             BtnConnect.IsEnabled = false;
+            BtnPhonePicker.IsEnabled = false;
+            TxtIpAddress.IsReadOnly = true;
+            BtnPhonePicker.ContextMenu.IsOpen = false;
             SetLocalizedText(BtnConnect, "StatusCONNECTING");
 
             try
@@ -1017,6 +1074,8 @@ namespace CastDrivePC
                 BtnConnect.Visibility = Visibility.Visible;
                 BtnDisconnect.Visibility = Visibility.Collapsed;
                 BtnConnect.IsEnabled = true;
+                BtnPhonePicker.IsEnabled = true;
+                TxtIpAddress.IsReadOnly = false;
                 SetLocalizedText(BtnConnect, "StatusCONNECT");
 
                 PlaceholderPanel.Visibility = Visibility.Visible;

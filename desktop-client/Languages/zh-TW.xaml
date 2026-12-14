@@ -141,4 +141,6 @@
     <sys:String x:Key="UiPcNetworkStopped">選擇網卡</sys:String>
     <sys:String x:Key="UiPcNetworkUnavailable">沒有可用網卡</sys:String>
     <sys:String x:Key="UiPcNetworkSelected">{0} · {1}（服務未啟動）</sys:String>
+    <sys:String x:Key="UiChoosePhone">選擇手機</sys:String>
+    <sys:String x:Key="UiNoPhonesDiscovered">找不到手機。請先在手機上啟動投影傳送。</sys:String>
 </ResourceDictionary>

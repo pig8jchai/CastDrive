@@ -141,4 +141,6 @@ Error: {2}</sys:String>
     <sys:String x:Key="UiPcNetworkStopped">Select a network adapter</sys:String>
     <sys:String x:Key="UiPcNetworkUnavailable">No usable network adapter</sys:String>
     <sys:String x:Key="UiPcNetworkSelected">{0} · {1} (server stopped)</sys:String>
+    <sys:String x:Key="UiChoosePhone">Choose phone</sys:String>
+    <sys:String x:Key="UiNoPhonesDiscovered">No phones found. Start the sender on your phone.</sys:String>
 </ResourceDictionary>
