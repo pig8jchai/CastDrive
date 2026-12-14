@@ -19,7 +19,7 @@ class LocalizationTest {
         val service = context.packageManager.getServiceInfo(component, 0)
         assertEquals("com.example.service.AutoMirrorAccessibilityService", service.name)
         assertEquals("android.permission.BIND_ACCESSIBILITY_SERVICE", service.permission)
-        assertEquals("CastDrive 中文版", context.getString(R.string.app_name))
+        assertEquals("CastDrive EC", context.getString(R.string.app_name))
         assertEquals("开始投屏", context.getString(R.string.cn_372))
         assertEquals("适应（保持比例）", com.example.model.ScaleMode.FIT.label)
         assertEquals("USB 网络共享", com.example.model.ConnectionType.USB_TETHERING.title)

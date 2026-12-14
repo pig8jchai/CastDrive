@@ -1,5 +1,5 @@
 <resources>
-<string name="app_name">CastDrive 中文版</string>
+<string name="app_name">CastDrive EC</string>
 <string name="accessibility_service_desc">允許透過車載主機觸控螢幕反向控制手機。</string>
 
 <string name="cn_0">未獲得螢幕錄製權限</string>
@@ -54,7 +54,7 @@
 <string name="cn_262">無法開啟應用</string>
 <string name="cn_263">裝置未安裝此應用</string>
 <string name="cn_264">CastDrive 圖示</string>
-<string name="cn_265">CastDrive</string>
+<string name="cn_265">CastDrive EC</string>
 <string name="cn_266">低延遲</string>
 <string name="cn_267">⚡ USB 網路共享已連線（%1$s）</string>
 <string name="cn_268">📡 Wi-Fi 熱點已開啟（%1$s）</string>

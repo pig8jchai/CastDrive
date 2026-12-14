@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">CastDrive 中文版</string>
+    <string name="app_name">CastDrive EC</string>
     <string name="accessibility_service_desc">Enables reverse touchscreen control from your car stereo screen to your phone.</string>
 
 <string name="cn_0">Screen capture permission denied</string>
@@ -54,7 +54,7 @@
 <string name="cn_262">Could not open app</string>
 <string name="cn_263">App not installed on device</string>
 <string name="cn_264">CastDrive Logo</string>
-<string name="cn_265">CastDrive</string>
+<string name="cn_265">CastDrive EC</string>
 <string name="cn_266">LOW LATENCY</string>
 <string name="cn_267">⚡ USB Tethering Active (%1$s)</string>
 <string name="cn_268">📡 Wi-Fi Hotspot Active (%1$s)</string>
