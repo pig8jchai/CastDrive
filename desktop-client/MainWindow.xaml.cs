@@ -400,7 +400,7 @@ namespace CastDrivePC
         {
             string language = UiText.ResolveLanguage(preference);
             if (remember && UiText.SaveLanguage(preference) is string error)
-                MessageBox.Show(this, error, "CastDrive", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(this, error, "CastDrive EC", MessageBoxButton.OK, MessageBoxImage.Warning);
             if (language == UiText.Language) return;
             UiText.ApplyLanguage(language);
             foreach (var render in _localizedState.Values) render();
@@ -1011,7 +1011,7 @@ namespace CastDrivePC
             if (_tcpClient != null) return;
             if (string.IsNullOrEmpty(ip))
             {
-                MessageBox.Show(UiText.Get("StatusPleaseenteryourphonesIPaddress"), "CastDrive", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(UiText.Get("StatusPleaseenteryourphonesIPaddress"), "CastDrive EC", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 

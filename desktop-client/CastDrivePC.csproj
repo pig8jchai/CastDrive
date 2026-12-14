@@ -2,15 +2,17 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <Version>2.0.0-cn0.1</Version>
-    <FileVersion>2.0.0.4</FileVersion>
-    <InformationalVersion>Alpha 20261214-03</InformationalVersion>
+    <Version>2.0.0-ec-beta.20261214.3</Version>
+    <FileVersion>2.0.0.5</FileVersion>
+    <InformationalVersion>v2.0.0EC-Beta20261214.03</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>CastDrive EC</Product>
+    <Description>CastDrive EC</Description>
     <ApplicationIcon>Assets\CastDrive.ico</ApplicationIcon>
   </PropertyGroup>
 

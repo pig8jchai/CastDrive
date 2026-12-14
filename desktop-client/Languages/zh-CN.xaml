@@ -1,5 +1,5 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
-    <sys:String x:Key="UiCastDriveAutomotiveScreenMirroringSecondDisplay" xml:space="preserve">CastDrive - 手机投屏与第二屏幕</sys:String>
+    <sys:String x:Key="UiCastDriveAutomotiveScreenMirroringSecondDisplay" xml:space="preserve">CastDrive EC - 手机投屏与第二屏幕</sys:String>
     <sys:String x:Key="UiLOWLATENCY" xml:space="preserve">低延迟</sys:String>
     <sys:String x:Key="UiLocalNetworkActive" xml:space="preserve">📶 本地网络已连接</sys:String>
     <sys:String x:Key="UiReady" xml:space="preserve">就绪</sys:String>
@@ -23,7 +23,7 @@
     <sys:String x:Key="UiReadytoReceivePhoneMirror" xml:space="preserve">等待接收手机投屏</sys:String>
     <sys:String x:Key="UiConnectyourAndroidphonetodisplaythescreenwithrealtimereversetouch" xml:space="preserve">连接安卓手机，即可显示手机画面，并使用实时反向控制与低延迟音频。</sys:String>
     <sys:String x:Key="UiQuickSteps" xml:space="preserve">快速开始：</sys:String>
-    <sys:String x:Key="Ui1OpenCastDriveonyourphoneandtapSTARTTRANSMITTER" xml:space="preserve">1. 在手机上打开 CastDrive，点击“开始发送”（START TRANSMITTER）。</sys:String>
+    <sys:String x:Key="Ui1OpenCastDriveonyourphoneandtapSTARTTRANSMITTER" xml:space="preserve">1. 在手机上打开 CastDrive EC，点击“开始发送”（START TRANSMITTER）。</sys:String>
     <sys:String x:Key="Ui2EnsurePhonePCareonthesameWiFiHotspotorUSBCable" xml:space="preserve">2. 手机和电脑需连接同一 Wi-Fi、热点或 USB 共享网络。</sys:String>
     <sys:String x:Key="Ui3ClickCONNECTabovePhoneIPisautomaticallyfilledin" xml:space="preserve">3. 点击上方“连接”（发现手机后会自动填写 IP）。</sys:String>
     <sys:String x:Key="UiFPS0" xml:space="preserve">帧率：0</sys:String>
@@ -67,7 +67,7 @@
     <sys:String x:Key="UiNodesktopinstallationrequiredAnycomputerortabletonthesamenetworkc" xml:space="preserve">同一网络中的电脑或平板可通过浏览器观看，无需安装桌面客户端。</sys:String>
     <sys:String x:Key="UiLocalWebAddress" xml:space="preserve">本地网页地址：</sys:String>
     <sys:String x:Key="UiOpeninDefaultBrowser" xml:space="preserve">在默认浏览器中打开</sys:String>
-    <sys:String x:Key="UiCastDrivePCAndroidSetupGuide" xml:space="preserve">📖 CastDrive 电脑与安卓使用指南</sys:String>
+    <sys:String x:Key="UiCastDrivePCAndroidSetupGuide" xml:space="preserve">📖 CastDrive EC 电脑与安卓使用指南</sys:String>
     <sys:String x:Key="UiModeAPhoneScreenMirrortoPC" xml:space="preserve">模式 A：手机投屏到电脑</sys:String>
     <sys:String x:Key="UiStartCastDriveonAndroidTapSTARTTRANSMITTERInCastDrivePCclickCONNE" xml:space="preserve">• 在安卓手机打开 CastDrive ➔ 点击开始发送 ➔ 在电脑端点击“连接”。</sys:String>
     <sys:String x:Key="UiModeBPhoneasSecondDisplayforPCSpacedeskStyle" xml:space="preserve">模式 B：手机作为电脑第二屏幕</sys:String>

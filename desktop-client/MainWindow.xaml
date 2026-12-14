@@ -242,7 +242,7 @@
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="CastDrive" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,8,0" />
+                            <TextBlock x:Name="TxtHeaderBrand" Text="CastDrive EC" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,8,0" />
                             <Border Background="#2600F5D4" CornerRadius="4" Padding="6,2">
                                 <TextBlock Text="{DynamicResource UiLOWLATENCY}" FontSize="9" FontWeight="ExtraBold" Foreground="{StaticResource AutoCyanPrimary}" />
                             </Border>

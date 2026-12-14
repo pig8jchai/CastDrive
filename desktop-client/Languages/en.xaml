@@ -1,5 +1,5 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
-    <sys:String x:Key="UiCastDriveAutomotiveScreenMirroringSecondDisplay" xml:space="preserve">CastDrive - Automotive Screen Mirroring &amp; Second Display</sys:String>
+    <sys:String x:Key="UiCastDriveAutomotiveScreenMirroringSecondDisplay" xml:space="preserve">CastDrive EC - Automotive Screen Mirroring &amp; Second Display</sys:String>
     <sys:String x:Key="UiLOWLATENCY" xml:space="preserve">LOW LATENCY</sys:String>
     <sys:String x:Key="UiLocalNetworkActive" xml:space="preserve">📶 Local Network Active</sys:String>
     <sys:String x:Key="UiReady" xml:space="preserve">Ready</sys:String>
@@ -23,7 +23,7 @@
     <sys:String x:Key="UiReadytoReceivePhoneMirror" xml:space="preserve">Ready to Receive Phone Mirror</sys:String>
     <sys:String x:Key="UiConnectyourAndroidphonetodisplaythescreenwithrealtimereversetouch" xml:space="preserve">Connect your Android phone to display the screen with real-time reverse touch control and low-latency audio.</sys:String>
     <sys:String x:Key="UiQuickSteps" xml:space="preserve">Quick Steps:</sys:String>
-    <sys:String x:Key="Ui1OpenCastDriveonyourphoneandtapSTARTTRANSMITTER" xml:space="preserve">1. Open CastDrive on your phone and tap 'START TRANSMITTER'.</sys:String>
+    <sys:String x:Key="Ui1OpenCastDriveonyourphoneandtapSTARTTRANSMITTER" xml:space="preserve">1. Open CastDrive EC on your phone and tap 'START TRANSMITTER'.</sys:String>
     <sys:String x:Key="Ui2EnsurePhonePCareonthesameWiFiHotspotorUSBCable" xml:space="preserve">2. Ensure Phone &amp; PC are on the same Wi-Fi, Hotspot, or USB Cable.</sys:String>
     <sys:String x:Key="Ui3ClickCONNECTabovePhoneIPisautomaticallyfilledin" xml:space="preserve">3. Click CONNECT above (Phone IP is automatically filled in!).</sys:String>
     <sys:String x:Key="UiFPS0" xml:space="preserve">FPS: 0</sys:String>
@@ -67,11 +67,11 @@
     <sys:String x:Key="UiNodesktopinstallationrequiredAnycomputerortabletonthesamenetworkc" xml:space="preserve">No desktop installation required. Any computer or tablet on the same network can view the stream via browser.</sys:String>
     <sys:String x:Key="UiLocalWebAddress" xml:space="preserve">Local Web Address:</sys:String>
     <sys:String x:Key="UiOpeninDefaultBrowser" xml:space="preserve">Open in Default Browser</sys:String>
-    <sys:String x:Key="UiCastDrivePCAndroidSetupGuide" xml:space="preserve">📖 CastDrive PC &amp; Android Setup Guide</sys:String>
+    <sys:String x:Key="UiCastDrivePCAndroidSetupGuide" xml:space="preserve">📖 CastDrive EC &amp; Android Setup Guide</sys:String>
     <sys:String x:Key="UiModeAPhoneScreenMirrortoPC" xml:space="preserve">Mode A: Phone Screen Mirror to PC</sys:String>
-    <sys:String x:Key="UiStartCastDriveonAndroidTapSTARTTRANSMITTERInCastDrivePCclickCONNE" xml:space="preserve">• Start CastDrive on Android ➔ Tap START TRANSMITTER ➔ In CastDrive PC click CONNECT.</sys:String>
+    <sys:String x:Key="UiStartCastDriveonAndroidTapSTARTTRANSMITTERInCastDrivePCclickCONNE" xml:space="preserve">• Start CastDrive EC on Android ➔ Tap START TRANSMITTER ➔ In CastDrive EC click CONNECT.</sys:String>
     <sys:String x:Key="UiModeBPhoneasSecondDisplayforPCSpacedeskStyle" xml:space="preserve">Mode B: Phone as Second Display for PC (Spacedesk Style)</sys:String>
-    <sys:String x:Key="UiInCastDrivePCswitchtoPCDisplaytabClickSTARTSECONDDISPLAYSERVEROnA" xml:space="preserve">• In CastDrive PC switch to 'PC Display' tab ➔ Click 'START SECOND DISPLAY SERVER'.
+    <sys:String x:Key="UiInCastDrivePCswitchtoPCDisplaytabClickSTARTSECONDDISPLAYSERVEROnA" xml:space="preserve">• In CastDrive EC switch to 'PC Display' tab ➔ Click 'START SECOND DISPLAY SERVER'.
 • On Android tap the 'PC Display' tab ➔ Tap your PC to connect.
 • Full physical pixel resolution is captured without any cut-off edges!</sys:String>
     <sys:String x:Key="UiZeroLatencywithUSBTethering" xml:space="preserve">Zero Latency with USB Tethering</sys:String>
