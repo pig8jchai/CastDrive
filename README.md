@@ -19,11 +19,23 @@
 
 ## 已知问题 / Known Issues
 
-### Android: Reverse control when two versions coexist / 安卓双版本共存时的反向操控
+### Android: Reverse control conflict between EC Beta and v2.1.0 / 安卓双版本共存时反向操控冲突
 
-**English:** On HONOR Android phones, when CastDrive EC Beta and the official v2.1.0 are installed side by side, reverse control may fail to enable in one of the two apps. The expected behavior is that reverse control can be enabled independently in each version. This is a preliminary real-device observation; the affected version, root cause, and behavior on other brands have not yet been confirmed. If reverse control is important, we recommend using only one version at a time for now.
+**English (confirmed on an HONOR phone):**
 
-**中文：** 在荣耀安卓手机上，当 CastDrive EC Beta 与官方 v2.1.0 两个版本同时安装时，可能出现其中一个版本无法开启反向操控功能的情况。正常情况下，两版应能各自独立开启反向操控。目前这是实机使用中发现的兼容性问题，具体受影响版本、原因及其他品牌手机是否存在同样问题，尚待进一步验证。需要使用反向操控功能的用户，现阶段建议优先使用单一版本。
+1. Install CastDrive EC Beta first, then install official CastDrive v2.1.0 without removing EC Beta.
+2. In v2.1.0, attempt to enable reverse control through Android Accessibility settings. The feature cannot be enabled while both versions are installed.
+3. Uninstall EC Beta, then enable reverse control for v2.1.0 again. Reverse control works normally.
+
+**Workaround:** If you need reverse control in v2.1.0, uninstall EC Beta first (back up any settings you need before uninstalling). The two APKs can coexist, but reverse control in v2.1.0 is affected in this tested configuration. The underlying cause and applicability to other devices or installation orders have not yet been confirmed.
+
+**中文（荣耀手机实测）：**
+
+1. 先安装 CastDrive EC Beta 版，保留该版本，再安装官方 v2.1.0。
+2. 在 v2.1.0 中尝试通过安卓系统的无障碍设置开启反向操控，此时无法启用该功能。
+3. 卸载 EC Beta 版后，再为 v2.1.0 开启反向操控，功能恢复正常。
+
+**解决办法：** 如需使用 v2.1.0 的反向操控功能，请先卸载 EC Beta 版（卸载前请留存需要的设置）。这两个 APK 可以同时安装，但在上述实测环境中，反向操控功能存在共存冲突，建议只保留一个版本。具体原因以及其他机型、不同安装顺序是否受影响，仍待进一步验证。
 
 ## 维护者的使用范围
 
