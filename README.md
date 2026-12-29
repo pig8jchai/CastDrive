@@ -6,11 +6,14 @@
 
 本仓库是 **pig8jchai 维护的非官方副本**，用于整理简体中文支持和 Windows 启动兼容处理，不代表原作者或官方发行版。保留上游作者信息和 [MIT 许可证](LICENSE)；[原作者项目说明](README_UPSTREAM.md)保留供参考。
 
-## 中文源码与下载
+## 版本与下载 / Releases & Downloads
 
-中文版在本仓库的 **[Releases（发行页面）](https://github.com/pig8jchai/CastDrive/releases)** 发布。找最新中文版时，请看列表最上方的中文发布条目；标有 **Pre-release** 的是测试版。
+- **Recommended official release / 推荐官方正式版** — [CastDrive v2.1.0](https://github.com/pig8jchai/CastDrive/releases/tag/v2.1.0). Android and Windows, English and Simplified Chinese / 安卓与 Windows，英文及简体中文。与上游正式版原包一致。
+- **Traditional Chinese / 繁體中文版（EC Beta）** — [CastDrive EC v2.0.0EC-Beta20261214.03](https://github.com/pig8jchai/CastDrive/releases/tag/v2.0.0EC-Beta20261214.03). Android and Windows, English, Simplified Chinese and Traditional Chinese / 安卓與 Windows 均支援英文、簡體中文及繁體中文。**非官方独立测试版（Pre-release），不是 v2.1.0 正式版；安卓簽名可能不同，不保證可以互相覆蓋升級。**
 
-- **下载**：在该版本的 **Assets** 中找安卓 APK 或 Windows 完整便携 ZIP。Windows 版请完整解压后再运行 EXE。
+[所有发行 / All releases](https://github.com/pig8jchai/CastDrive/releases) · [原作者的官方发行 / Upstream releases](https://github.com/RSR-Projects/CastDrive/releases)
+
+- **下载**：在对应版本的 **Assets** 中找安卓 APK 或 Windows 完整便携 ZIP。Windows 版请完整解压后再运行 EXE。
 - **源码**：点击该版本标题下方的标签查看对应源码，也可以从 **Assets → Source code (zip)** 下载。
 - **更新内容与兼容性**：以各版本的发行说明为准，下载前请查看测试范围和安装说明。
 
