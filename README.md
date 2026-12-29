@@ -17,6 +17,14 @@
 - **源码**：点击该版本标题下方的标签查看对应源码，也可以从 **Assets → Source code (zip)** 下载。
 - **更新内容与兼容性**：以各版本的发行说明为准，下载前请查看测试范围和安装说明。
 
+## 已知问题 / Known Issues
+
+### Android: Reverse control when two versions coexist / 安卓双版本共存时的反向操控
+
+**English:** On HONOR Android phones, when CastDrive EC Beta and the official v2.1.0 are installed side by side, reverse control may fail to enable in one of the two apps. The expected behavior is that reverse control can be enabled independently in each version. This is a preliminary real-device observation; the affected version, root cause, and behavior on other brands have not yet been confirmed. If reverse control is important, we recommend using only one version at a time for now.
+
+**中文：** 在荣耀安卓手机上，当 CastDrive EC Beta 与官方 v2.1.0 两个版本同时安装时，可能出现其中一个版本无法开启反向操控功能的情况。正常情况下，两版应能各自独立开启反向操控。目前这是实机使用中发现的兼容性问题，具体受影响版本、原因及其他品牌手机是否存在同样问题，尚待进一步验证。需要使用反向操控功能的用户，现阶段建议优先使用单一版本。
+
 ## 维护者的使用范围
 
 以下为维护者提供的设备与系统信息，用于说明个人使用范围，**不表示全部功能已经通过兼容性测试**。
