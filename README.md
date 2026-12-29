@@ -6,6 +6,15 @@
 
 本仓库是 **pig8jchai 维护的非官方副本**，用于整理简体中文支持和 Windows 启动兼容处理，不代表原作者或官方发行版。保留上游作者信息和 [MIT 许可证](LICENSE)；[原作者项目说明](README_UPSTREAM.md)保留供参考。
 
+## 开源许可证 / License
+
+- [MIT License — original English text / 英文许可原文](LICENSE)
+- [MIT License — 中文参考译文](docs/MIT_LICENSE_ZH_CN.md)
+
+The Chinese translation is provided for reading convenience only; it is not an official legal text. The original English license prevails.
+
+中文译文仅为便于阅读和理解，不是官方法律文件，也不替代英文许可原文；如有差异，以英文原文为准。
+
 ## 版本与下载 / Releases & Downloads
 
 - **Recommended official release / 推荐官方正式版** — [CastDrive v2.1.0](https://github.com/pig8jchai/CastDrive/releases/tag/v2.1.0). Android and Windows, English and Simplified Chinese / 安卓与 Windows，英文及简体中文。与上游正式版原包一致。
